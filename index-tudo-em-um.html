@@ -1,0 +1,3606 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ============ SEO ============ -->
+  <title>Banda Mais Amor Por Favor | Música ao Vivo para Casamentos, Eventos Corporativos e Formaturas</title>
+  <meta name="description" content="Mais que uma banda, uma causa e um propósito. Há mais de uma década levando música, amor e alegria para casamentos, confraternizações corporativas e formaturas em todo o Brasil. Solicite seu orçamento.">
+  <meta name="keywords" content="banda para casamento, banda para eventos, banda mais amor por favor, banda eventos corporativos, banda formatura, música ao vivo, banda porto alegre">
+  <meta name="author" content="Banda Mais Amor Por Favor">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.bandamaisamor.com.br/">
+  <meta name="theme-color" content="#09090b">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://www.bandamaisamor.com.br/">
+  <meta property="og:site_name" content="Banda Mais Amor Por Favor">
+  <meta property="og:title" content="Banda Mais Amor Por Favor | Música ao Vivo para Eventos Inesquecíveis">
+  <meta property="og:description" content="Há mais de uma década levando música, amor e alegria para casamentos, eventos corporativos e formaturas em todo o Brasil.">
+  <meta property="og:image" content="https://www.bandamaisamor.com.br/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Banda Mais Amor Por Favor | Música ao Vivo para Eventos Inesquecíveis">
+  <meta name="twitter:description" content="Mais que um show, um propósito. Música, amor e alegria para o seu evento.">
+  <meta name="twitter:image" content="https://www.bandamaisamor.com.br/assets/images/og-image.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icons/favicon.png">
+
+  <!-- ============ FONTES E ESTILOS ============ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Great+Vibes&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <style>
+/* ==========================================================================
+   BANDA MAIS AMOR POR FAVOR — style.css
+   Site institucional premium · HTML5 + CSS3 + Bootstrap 5 + JS puro
+   --------------------------------------------------------------------------
+   Índice:
+   01. Design tokens        07. Hero                13. Galeria + Lightbox
+   02. Base / Reset         08. Framework de seção  14. Vídeos + Modal
+   03. Acessibilidade       09. Sobre / Pilares     15. Clientes (marquee)
+   04. Botões               10. Experiência         16. Depoimentos
+   05. Preloader            11. Eventos             17. Instagram
+   06. Header + Menu        12. Repertório/Formatos 18. Contato / Footer
+                                                    19. Flutuantes / Animações
+                                                    20. Responsivo / Motion
+   ========================================================================== */
+
+/* ==========================================================================
+   01. DESIGN TOKENS
+   ========================================================================== */
+:root {
+  /* Paleta — identidade da banda */
+  --bg:            #09090b;   /* preto de palco */
+  --bg-2:          #0e0e13;   /* preto elevado */
+  --bg-3:          #14141b;   /* superfície */
+  --linha:         rgba(255, 255, 255, .08);
+  --branco:        #fcfcfd;
+  --texto:         #b7b8c3;
+  --texto-suave:   #8d8e9b;
+  --magenta:       #d21872;
+  --magenta-claro: #f2549e;
+  --magenta-escuro:#9c0f54;
+  --dourado:       #cba65c;   /* usado com extrema parcimônia */
+  --grad-amor:     linear-gradient(135deg, #e42a86 0%, #b01260 100%);
+
+  /* Tipografia */
+  --f-display: 'Bebas Neue', Impact, sans-serif;
+  --f-corpo:   'Montserrat', system-ui, -apple-system, sans-serif;
+  --f-script:  'Great Vibes', cursive;
+
+  /* Métricas */
+  --raio:   18px;
+  --raio-p: 12px;
+  --sombra: 0 24px 64px rgba(0, 0, 0, .5);
+  --trans:  .35s cubic-bezier(.4, 0, .2, 1);
+  --topo-h: 88px;
+}
+
+/* ==========================================================================
+   02. BASE / RESET
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--topo-h);
+}
+
+body {
+  background: var(--bg);
+  color: var(--texto);
+  font-family: var(--f-corpo);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.8;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Granulação sutil de "filme" sobre toda a página */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  pointer-events: none;
+  opacity: .028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+img { max-width: 100%; }
+
+h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 400; }
+
+a { color: var(--magenta-claro); }
+a:hover { color: var(--branco); }
+
+::selection { background: var(--magenta); color: #fff; }
+
+::-webkit-scrollbar { width: 11px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--magenta-claro), var(--magenta-escuro));
+  border-radius: 8px;
+  border: 3px solid var(--bg);
+}
+
+/* Ícones SVG (sprite) — traço padrão; exceções sobrescrevem */
+svg:not(.selo-anel) {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ==========================================================================
+   03. ACESSIBILIDADE
+   ========================================================================== */
+.pular-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 6000;
+  padding: .8rem 1.4rem;
+  background: var(--magenta);
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: top .3s ease;
+}
+.pular-link:focus { top: 1rem; color: #fff; }
+
+:focus-visible {
+  outline: 2px solid var(--magenta-claro);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   04. BOTÕES
+   ========================================================================== */
+.btn-amor,
+.btn-fantasma,
+.btn-contorno {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  font-family: var(--f-corpo);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: var(--trans);
+  white-space: nowrap;
+}
+
+.btn-amor {
+  position: relative;
+  overflow: hidden;
+  padding: 1rem 2.1rem;
+  background: var(--grad-amor);
+  color: #fff;
+  border: 0;
+  box-shadow: 0 10px 26px rgba(210, 24, 114, .28);
+}
+.btn-amor::after {           /* brilho que atravessa no hover */
+  content: "";
+  position: absolute;
+  top: 0; left: -80%;
+  width: 50%; height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .35), transparent);
+  transform: skewX(-20deg);
+  transition: left .6s ease;
+}
+.btn-amor:hover {
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 16px 38px rgba(210, 24, 114, .45);
+}
+.btn-amor:hover::after { left: 130%; }
+.btn-amor:active { transform: translateY(-1px); }
+
+.btn-fantasma {
+  padding: .95rem 1.9rem;
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, .28);
+}
+.btn-fantasma:hover {
+  color: #fff;
+  border-color: var(--magenta);
+  background: rgba(210, 24, 114, .12);
+  transform: translateY(-3px);
+}
+
+.btn-contorno {
+  margin-top: auto;
+  padding: .82rem 1.2rem;
+  width: 100%;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, .22);
+}
+.btn-contorno:hover {
+  color: #fff;
+  border-color: var(--magenta);
+  background: rgba(210, 24, 114, .12);
+}
+
+.btn-compacto { padding: .72rem 1.5rem; font-size: .7rem; }
+.btn-grande   { padding: 1.1rem 2.2rem; font-size: .86rem; }
+.btn-ico      { width: 18px; height: 18px; }
+
+/* Círculo de play (hero + cards de vídeo) */
+.play-circulo {
+  display: inline-grid;
+  place-items: center;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, .6);
+  color: #fff;
+  transition: var(--trans);
+}
+.play-circulo svg { width: 15px; height: 15px; fill: currentColor; stroke: none; margin-left: 2px; }
+.btn-play { padding-left: .6rem; border: 0; }
+.btn-play:hover { background: transparent; transform: translateY(-3px); }
+.btn-play:hover .play-circulo {
+  background: var(--grad-amor);
+  border-color: transparent;
+  box-shadow: 0 0 0 9px rgba(210, 24, 114, .16);
+}
+
+/* ==========================================================================
+   05. PRELOADER
+   ========================================================================== */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 7000;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  transition: opacity .6s ease, visibility .6s ease;
+  /* Segurança extra: some sozinho após 4s mesmo se o JS não carregar */
+  animation: preloaderSeguranca .6s ease 4s forwards;
+}
+@keyframes preloaderSeguranca { to { opacity: 0; visibility: hidden; } }
+.preloader.is-oculto { opacity: 0; visibility: hidden; }
+
+.preloader-marca { display: grid; justify-items: center; gap: 1.1rem; }
+.preloader-coracao {
+  width: 54px; height: 54px;
+  color: var(--magenta-claro);
+  stroke-width: 2.2;
+  filter: drop-shadow(0 0 22px rgba(210, 24, 114, .6));
+  animation: batida 1.3s ease-in-out infinite;
+}
+.preloader-texto {
+  font-size: .66rem;
+  font-weight: 600;
+  letter-spacing: .38em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+.preloader-texto i { font-style: normal; animation: piscar 1.2s infinite; }
+.preloader-texto i:nth-child(2) { animation-delay: .2s; }
+.preloader-texto i:nth-child(3) { animation-delay: .4s; }
+
+@keyframes piscar { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
+@keyframes batida { 0%, 100% { transform: scale(1); } 25% { transform: scale(1.16); } 45% { transform: scale(1); } }
+
+/* ==========================================================================
+   06. HEADER + MENUS
+   ========================================================================== */
+.topo {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 2000;
+  padding-block: 1.15rem;
+  transition: background .4s ease, padding .4s ease, box-shadow .4s ease;
+}
+.topo.is-rolado {
+  padding-block: .6rem;
+  background: rgba(9, 9, 11, .88);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--linha);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .45);
+}
+
+.topo-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+/* Marca / logo */
+.marca { display: inline-flex; align-items: center; text-decoration: none; }
+.marca-img { height: 46px; width: auto; transition: height .4s ease; }
+.topo.is-rolado .marca-img { height: 38px; }
+
+/* Fallback tipográfico da marca (aparece se logo-branca.png faltar) */
+.marca-texto { display: inline-grid; line-height: 1; color: #fff; }
+.marca-texto small {
+  font-size: .56rem;
+  font-weight: 700;
+  letter-spacing: .5em;
+  text-transform: uppercase;
+  color: #e6e6ee;
+}
+.marca-texto strong {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 1.7rem;
+  letter-spacing: .04em;
+}
+.marca-texto em {
+  justify-self: end;
+  margin-top: -.42em;
+  font-family: var(--f-script);
+  font-style: normal;
+  font-size: 1.05rem;
+  color: var(--magenta-claro);
+}
+.coracao-o { display: inline-flex; vertical-align: baseline; }
+.ico-coracao {
+  width: .74em; height: .74em;
+  color: var(--magenta-claro);
+  stroke-width: 2.6;
+  transform: rotate(-6deg);
+  filter: drop-shadow(0 0 14px rgba(210, 24, 114, .55));
+}
+
+/* Menu desktop */
+.menu ul {
+  display: flex;
+  gap: 1.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.menu-link {
+  position: relative;
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #cfd0da;
+  padding-block: .4rem;
+  transition: color .3s ease;
+}
+.menu-link::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 2px;
+  background: var(--grad-amor);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .35s ease;
+}
+.menu-link:hover { color: #fff; }
+.menu-link:hover::after,
+.menu-link.is-ativo::after { transform: scaleX(1); }
+.menu-link.is-ativo { color: #fff; }
+
+.topo-acoes { display: flex; align-items: center; gap: 1rem; }
+
+/* Hambúrguer */
+.hamburguer {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 46px; height: 46px;
+  padding: 12px 11px;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: var(--trans);
+}
+.hamburguer span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: #fff;
+  border-radius: 2px;
+  transition: transform .35s ease, opacity .3s ease;
+}
+.hamburguer:hover { border-color: rgba(210, 24, 114, .5); }
+body.menu-aberto .hamburguer span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+body.menu-aberto .hamburguer span:nth-child(2) { opacity: 0; }
+body.menu-aberto .hamburguer span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+body.menu-aberto { overflow: hidden; }
+
+/* Menu mobile em tela cheia */
+.menu-mobile {
+  position: fixed;
+  inset: 0;
+  z-index: 1900;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .45s ease, visibility .45s ease;
+}
+.menu-mobile.is-aberto { visibility: visible; opacity: 1; }
+
+.menu-mobile-fundo {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(80% 60% at 85% 15%, rgba(210, 24, 114, .16), transparent 60%),
+    rgba(7, 7, 9, .97);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.menu-mobile-inner {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 6rem 2rem 3rem;
+  overflow-y: auto;
+}
+.menu-mobile-inner ul {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: grid;
+  gap: .35rem;
+  text-align: center;
+}
+.menu-mobile-inner li,
+.menu-mobile-cta,
+.menu-mobile-social {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .5s ease, transform .5s ease;
+  transition-delay: calc(var(--i, 1) * 55ms);
+}
+.menu-mobile.is-aberto li,
+.menu-mobile.is-aberto .menu-mobile-cta,
+.menu-mobile.is-aberto .menu-mobile-social {
+  opacity: 1;
+  transform: none;
+}
+.menu-mobile-inner a:not(.menu-mobile-cta) {
+  font-family: var(--f-display);
+  font-size: clamp(2rem, 7.5vw, 3.2rem);
+  letter-spacing: .05em;
+  color: #ecedf3;
+  text-decoration: none;
+  line-height: 1.25;
+  transition: color .3s ease, letter-spacing .3s ease;
+}
+.menu-mobile-inner a:not(.menu-mobile-cta):hover { color: var(--magenta-claro); letter-spacing: .09em; }
+.menu-mobile-social { display: flex; gap: 1rem; }
+.menu-mobile-social a {
+  display: grid;
+  place-items: center;
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  border: 1px solid var(--linha);
+  color: #e5e6ee;
+  transition: var(--trans);
+}
+.menu-mobile-social a:hover { background: var(--grad-amor); border-color: transparent; color: #fff; }
+.menu-mobile-social svg { width: 20px; height: 20px; }
+
+/* ==========================================================================
+   07. HERO
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-top: var(--topo-h);
+}
+
+.hero-media { position: absolute; inset: 0; }
+.hero-poster-img,
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-video { opacity: 0; transition: opacity 1.2s ease; }
+.hero-video.is-tocando { opacity: 1; }
+
+/* Overlay preto ~45% + vinhetas de fusão com a página */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(5, 5, 7, .45), rgba(5, 5, 7, .45)),
+    radial-gradient(120% 90% at 18% 8%, rgba(9, 9, 11, .3), transparent 55%),
+    linear-gradient(to top, var(--bg) 0%, rgba(9, 9, 11, 0) 26%);
+}
+
+/* Véu magenta translúcido à direita — assinatura visual da marca */
+.hero-veu {
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: min(26vw, 430px);
+  background: linear-gradient(to left, rgba(210, 24, 114, .26), rgba(210, 24, 114, 0));
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.hero-conteudo {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(5rem, 12vh, 8rem) clamp(6rem, 12vh, 8rem);
+}
+
+.hero-cartola {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  margin-bottom: 1.6rem;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .34em;
+  text-transform: uppercase;
+  color: #dcdde6;
+}
+
+/* Equalizador animado */
+.eq { display: inline-flex; align-items: flex-end; gap: 3px; height: 16px; }
+.eq i {
+  width: 3px;
+  background: var(--magenta-claro);
+  border-radius: 2px;
+  transform-origin: bottom;
+  animation: equaliza 1s ease-in-out infinite alternate;
+}
+.eq i:nth-child(1) { height: 9px; }
+.eq i:nth-child(2) { height: 16px; animation-delay: .15s; }
+.eq i:nth-child(3) { height: 11px; animation-delay: .3s; }
+.eq i:nth-child(4) { height: 14px; animation-delay: .45s; }
+@keyframes equaliza { from { transform: scaleY(.28); } to { transform: scaleY(1); } }
+
+.hero-titulo { margin: 0; line-height: .9; }
+.hero-banda {
+  display: block;
+  font-size: clamp(1.05rem, 2.4vw, 1.55rem);
+  letter-spacing: .58em;
+  color: #eaeaf1;
+  margin-left: .2rem;
+}
+.hero-amor {
+  display: block;
+  font-size: clamp(4.4rem, 13.5vw, 11.5rem);
+  letter-spacing: .015em;
+  color: var(--branco);
+  text-shadow: 0 12px 60px rgba(0, 0, 0, .55);
+}
+.hero-amor .ico-coracao {
+  width: .76em; height: .76em;
+  stroke-width: 2.4;
+  animation: batida 2.6s ease-in-out infinite;
+}
+.hero-porfavor {
+  display: block;
+  margin-top: -.32em;
+  margin-left: clamp(5rem, 26vw, 24rem);
+  font-family: var(--f-script);
+  font-size: clamp(2.1rem, 5.8vw, 4rem);
+  color: var(--magenta-claro);
+  transform: rotate(-3deg);
+  text-shadow: 0 0 34px rgba(210, 24, 114, .5);
+}
+
+.hero-sub {
+  max-width: 620px;
+  margin-top: 1.7rem;
+  font-size: clamp(.98rem, 1.4vw, 1.12rem);
+  font-weight: 300;
+  color: #dadbe4;
+}
+.hero-sub, .hero-cartola { text-wrap: balance; }
+
+.hero-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.4rem;
+  margin-top: 2.3rem;
+}
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 0;
+  list-style: none;
+  margin: 3.4rem 0 0;
+  padding: 1.8rem 0 0;
+  border-top: 1px solid rgba(255, 255, 255, .16);
+}
+.hero-stats li {
+  display: grid;
+  gap: .15rem;
+  padding-right: 2.4rem;
+  margin-right: 2.4rem;
+  border-right: 1px solid rgba(255, 255, 255, .12);
+}
+.hero-stats li:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+.stat-topo {
+  font-family: var(--f-display);
+  font-size: 2.15rem;
+  line-height: 1;
+  color: #fff;
+}
+.stat-mais { color: var(--magenta-claro); }
+.stat-palavra { font-size: 1.9rem; letter-spacing: .04em; }
+.hero-stats small {
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #a9aab7;
+}
+
+.hero-rolar {
+  position: absolute;
+  left: 50%;
+  bottom: 1.7rem;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: .55rem;
+  text-decoration: none;
+}
+.hero-rolar small {
+  font-size: .58rem;
+  font-weight: 600;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: #9fa0ae;
+}
+.mouse {
+  display: grid;
+  justify-items: center;
+  width: 24px; height: 38px;
+  padding-top: 7px;
+  border: 1.5px solid rgba(255, 255, 255, .4);
+  border-radius: 14px;
+}
+.mouse-roda {
+  width: 3px; height: 7px;
+  border-radius: 3px;
+  background: var(--magenta-claro);
+  animation: rolar 1.8s ease-in-out infinite;
+}
+@keyframes rolar {
+  0%   { transform: translateY(0); opacity: 1; }
+  70%  { transform: translateY(11px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+/* Entrada dos elementos do hero no carregamento */
+.entra-cima {
+  opacity: 0;
+  transform: translateY(28px);
+  animation: entraCima .95s cubic-bezier(.22, .61, .36, 1) forwards;
+  animation-delay: var(--d, 0s);
+}
+@keyframes entraCima { to { opacity: 1; transform: none; } }
+
+/* ==========================================================================
+   08. FRAMEWORK DE SEÇÃO
+   ========================================================================== */
+.secao {
+  position: relative;
+  padding-block: clamp(4.5rem, 9vw, 7.5rem);
+  overflow: hidden;
+}
+.secao > .container-xl { position: relative; z-index: 1; }
+
+/* Ritmo de fundos alternados */
+.secao-pilares,
+.secao-eventos,
+.secao-formatos,
+.secao-galeria,
+.secao-clientes,
+.secao-instagram { background: var(--bg-2); }
+
+/* Luzes de palco (glows radiais) — usadas com parcimônia */
+.secao-sobre::before,
+.secao-formatos::before,
+.secao-videos::before,
+.secao-contato::before {
+  content: "";
+  position: absolute;
+  width: 720px; height: 720px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(210, 24, 114, .12), transparent 65%);
+  pointer-events: none;
+}
+.secao-sobre::before   { top: -280px; left: -280px; }
+.secao-formatos::before{ bottom: -320px; right: -280px; }
+.secao-videos::before  { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.secao-contato::before { top: -280px; right: -280px; }
+
+/* Palavra gigante de fundo */
+.marca-dagua {
+  position: absolute;
+  top: .5rem;
+  right: 1%;
+  z-index: 0;
+  font-family: var(--f-display);
+  font-size: clamp(6rem, 17vw, 14rem);
+  line-height: 1;
+  letter-spacing: .02em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, .05);
+  user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.secao-sobre .marca-dagua,
+.secao-repertorio .marca-dagua { right: auto; left: 1%; }
+.secao-contato .marca-dagua { top: auto; bottom: .5rem; }
+
+/* Cabeçalho de seção */
+.secao-cabeca { margin-bottom: clamp(2.4rem, 5vw, 3.6rem); max-width: 780px; }
+.secao-cabeca.centro { margin-inline: auto; text-align: center; }
+.cartola-script {
+  display: block;
+  margin-bottom: .15rem;
+  font-family: var(--f-script);
+  font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+  color: var(--magenta-claro);
+}
+.titulo {
+  margin: 0;
+  font-size: clamp(2.4rem, 5vw, 3.9rem);
+  line-height: .98;
+  letter-spacing: .02em;
+  color: var(--branco);
+}
+.grifo {
+  background: linear-gradient(120deg, var(--magenta-claro), var(--magenta));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.lide {
+  margin: 1rem 0 0;
+  color: var(--texto);
+  font-weight: 300;
+}
+
+.link-seta {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--magenta-claro);
+  transition: var(--trans);
+}
+.link-seta svg { width: 15px; height: 15px; transition: transform .3s ease; }
+.link-seta:hover { color: #fff; }
+.link-seta:hover svg { transform: translateX(5px); }
+
+/* ==========================================================================
+   09. SOBRE ("A Banda") + PILARES
+   ========================================================================== */
+.sobre-texto p { margin-bottom: 1.15rem; line-height: 1.9; }
+.sobre-texto strong { color: #fff; font-weight: 600; }
+.assinatura {
+  margin-top: 1.5rem;
+  font-family: var(--f-script);
+  font-size: 1.6rem;
+  color: #d9dae3;
+}
+.assinatura span { color: var(--magenta-claro); font-size: 1.9rem; }
+
+.sobre-midia { position: relative; padding-bottom: 3.2rem; }
+.sobre-foto {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--raio);
+  border: 1px solid var(--linha);
+  box-shadow: var(--sombra);
+}
+.sobre-foto img { width: 100%; height: auto; display: block; transition: transform .9s ease; }
+.sobre-foto:hover img { transform: scale(1.04); }
+.sobre-foto-1 { width: 78%; }
+.sobre-foto-2 {
+  position: absolute;
+  right: 0; bottom: 0;
+  width: 52%;
+  border: 6px solid var(--bg);
+}
+
+/* Selo circular giratório "10 anos de música" */
+.selo-giratorio {
+  position: absolute;
+  top: -2.4rem;
+  right: 6%;
+  width: 128px; height: 128px;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 10px 26px rgba(0, 0, 0, .55));
+}
+.selo-giratorio::before {
+  content: "";
+  position: absolute;
+  inset: 24px;
+  border-radius: 50%;
+  background: rgba(14, 14, 19, .9);
+  border: 1px solid rgba(210, 24, 114, .4);
+}
+.selo-anel { position: absolute; inset: 0; animation: girar 20s linear infinite; }
+.selo-anel text {
+  font-family: var(--f-corpo);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 2.6px;
+  fill: #e8e9f1;
+}
+.selo-coracao {
+  position: relative;
+  width: 32px; height: 32px;
+  color: var(--magenta-claro);
+  stroke-width: 2.2;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* Pilares — eco do rodapé da apresentação oficial da banda */
+.card-pilar {
+  position: relative;
+  height: 100%;
+  padding: 2.2rem 1.8rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .032), rgba(255, 255, 255, .008));
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  overflow: hidden;
+  transition: var(--trans);
+}
+.card-pilar::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--grad-amor);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .5s ease;
+}
+.card-pilar:hover {
+  transform: translateY(-8px);
+  border-color: rgba(210, 24, 114, .45);
+  box-shadow: 0 20px 48px rgba(210, 24, 114, .12);
+}
+.card-pilar:hover::before { transform: scaleX(1); }
+
+.pilar-icone {
+  display: grid;
+  place-items: center;
+  width: 58px; height: 58px;
+  margin-bottom: 1.35rem;
+  border-radius: 16px;
+  background: rgba(210, 24, 114, .1);
+  border: 1px solid rgba(210, 24, 114, .32);
+  color: var(--magenta-claro);
+  transition: var(--trans);
+}
+.pilar-icone svg { width: 26px; height: 26px; }
+.card-pilar:hover .pilar-icone {
+  background: var(--grad-amor);
+  border-color: transparent;
+  color: #fff;
+  transform: rotate(-7deg) scale(1.06);
+  box-shadow: 0 10px 26px rgba(210, 24, 114, .4);
+}
+.card-pilar h3 {
+  margin-bottom: .45rem;
+  font-size: 1.55rem;
+  letter-spacing: .06em;
+  color: #fff;
+}
+.card-pilar p { margin: 0; font-size: .9rem; line-height: 1.75; }
+
+/* ==========================================================================
+   10. EXPERIÊNCIA + FAIXA DE NÚMEROS
+   ========================================================================== */
+.exp-midia { position: relative; padding-bottom: 2.6rem; }
+.exp-foto {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--raio);
+  border: 1px solid var(--linha);
+  box-shadow: var(--sombra);
+}
+.exp-foto img { width: 100%; height: auto; display: block; transition: transform .9s ease; }
+.exp-foto:hover img { transform: scale(1.04); }
+.exp-foto-1 { width: 72%; }
+.exp-foto-2 {
+  position: absolute;
+  right: 0; top: 34%;
+  width: 55%;
+  border: 6px solid var(--bg);
+}
+.exp-cartao-vidro {
+  position: absolute;
+  left: 4%; bottom: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: .95rem;
+  align-items: center;
+  max-width: 320px;
+  padding: 1rem 1.3rem;
+  background: rgba(14, 14, 19, .78);
+  border: 1px solid rgba(210, 24, 114, .38);
+  border-radius: 14px;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .45);
+}
+.exp-cartao-vidro svg { grid-row: 1 / 3; width: 26px; height: 26px; color: var(--magenta-claro); }
+.exp-cartao-vidro strong { grid-column: 2; font-size: .88rem; color: #fff; line-height: 1.35; }
+.exp-cartao-vidro small  { grid-column: 2; font-size: .7rem; color: var(--texto-suave); line-height: 1.5; }
+
+.lista-check {
+  display: grid;
+  gap: .85rem;
+  margin: 1.7rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lista-check li {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  font-size: .95rem;
+  color: #d8d9e2;
+}
+.lista-check svg {
+  flex: none;
+  width: 22px; height: 22px;
+  padding: 4px;
+  color: var(--magenta-claro);
+  background: rgba(210, 24, 114, .12);
+  border: 1px solid rgba(210, 24, 114, .32);
+  border-radius: 50%;
+}
+
+.faixa-stats {
+  margin-top: clamp(3rem, 7vw, 5rem);
+  padding-block: 2.7rem;
+  background:
+    linear-gradient(135deg, rgba(210, 24, 114, .17), rgba(210, 24, 114, .05) 45%, rgba(210, 24, 114, .15)),
+    var(--bg-2);
+  border-block: 1px solid rgba(210, 24, 114, .28);
+}
+.stat-grande {
+  display: block;
+  font-family: var(--f-display);
+  font-size: clamp(2.5rem, 5vw, 3.6rem);
+  line-height: 1;
+  color: #fff;
+}
+.stat-box small {
+  display: block;
+  margin-top: .35rem;
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #cbccd6;
+}
+
+/* ==========================================================================
+   11. EVENTOS
+   ========================================================================== */
+.card-evento {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--raio);
+  border: 1px solid var(--linha);
+  background: var(--bg-3);
+  transition: var(--trans);
+}
+.card-evento figure {
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+.card-evento img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: saturate(.88);
+  transition: transform .9s ease, filter .9s ease;
+}
+.card-evento-corpo {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 1.7rem 1.6rem 1.5rem;
+  background: linear-gradient(to top, rgba(5, 5, 8, .96) 18%, rgba(5, 5, 8, .55) 62%, transparent);
+}
+.card-evento h3 {
+  margin: 0;
+  font-size: 1.75rem;
+  letter-spacing: .04em;
+  color: #fff;
+}
+.card-evento p {
+  margin: .4rem 0 .95rem;
+  font-size: .87rem;
+  line-height: 1.65;
+  color: #cfd0da;
+}
+.card-evento:hover {
+  transform: translateY(-8px);
+  border-color: rgba(210, 24, 114, .45);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, .5);
+}
+.card-evento:hover img { transform: scale(1.07); filter: saturate(1.05); }
+
+/* ==========================================================================
+   12. REPERTÓRIO + FORMATOS
+   ========================================================================== */
+.nota-set {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  align-items: start;
+  margin-top: 1.7rem;
+  padding: 1.2rem 1.4rem;
+  border: 1px dashed rgba(210, 24, 114, .5);
+  border-radius: var(--raio-p);
+  background: rgba(210, 24, 114, .06);
+}
+.nota-set svg { width: 26px; height: 26px; margin-top: .2rem; color: var(--magenta-claro); }
+.nota-set p { margin: 0; font-size: .9rem; line-height: 1.7; }
+.nota-set strong { color: #fff; }
+
+.generos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+.chip-genero {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: .95rem;
+  align-items: center;
+  padding: 1.05rem 1.2rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .01));
+  border: 1px solid var(--linha);
+  border-radius: 14px;
+  transition: var(--trans);
+}
+.chip-genero svg {
+  grid-row: 1 / 3;
+  width: 38px; height: 38px;
+  padding: 8px;
+  color: var(--magenta-claro);
+  background: rgba(210, 24, 114, .1);
+  border: 1px solid rgba(210, 24, 114, .3);
+  border-radius: 11px;
+  transition: var(--trans);
+}
+.chip-genero b {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 1.3rem;
+  letter-spacing: .05em;
+  line-height: 1.1;
+  color: #fff;
+}
+.chip-genero small { font-size: .73rem; color: var(--texto-suave); line-height: 1.4; }
+.chip-genero:hover {
+  transform: translateY(-4px);
+  border-color: rgba(210, 24, 114, .45);
+  background: linear-gradient(180deg, rgba(210, 24, 114, .1), rgba(255, 255, 255, .01));
+}
+.chip-genero:hover svg { background: var(--grad-amor); border-color: transparent; color: #fff; }
+
+/* Formatos */
+.card-formato {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 2.2rem 1.8rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .028), rgba(255, 255, 255, .006));
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  transition: var(--trans);
+}
+.card-formato:hover {
+  transform: translateY(-8px);
+  border-color: rgba(210, 24, 114, .45);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, .4);
+}
+.formato-tag {
+  position: absolute;
+  top: 1.15rem; right: 1.15rem;
+  padding: .34rem .75rem;
+  font-size: .6rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--magenta-claro);
+  background: rgba(210, 24, 114, .14);
+  border: 1px solid rgba(210, 24, 114, .4);
+  border-radius: 999px;
+}
+.formato-icone {
+  display: grid;
+  place-items: center;
+  width: 54px; height: 54px;
+  margin-bottom: 1.2rem;
+  border-radius: 15px;
+  background: rgba(210, 24, 114, .1);
+  border: 1px solid rgba(210, 24, 114, .32);
+  color: var(--magenta-claro);
+}
+.formato-icone svg { width: 24px; height: 24px; }
+.card-formato h3 { margin: 0 0 .45rem; font-size: 1.7rem; letter-spacing: .04em; color: #fff; }
+.formato-desc { font-size: .88rem; line-height: 1.7; color: var(--texto); }
+.card-formato ul {
+  flex: 1;
+  display: grid;
+  gap: .6rem;
+  align-content: start;
+  margin: .9rem 0 1.7rem;
+  padding: 0;
+  list-style: none;
+}
+.card-formato li {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  font-size: .84rem;
+  line-height: 1.55;
+  color: #d2d3dd;
+}
+.card-formato li svg { flex: none; width: 16px; height: 16px; margin-top: .2rem; color: var(--magenta-claro); }
+
+.card-formato.is-destaque {
+  background: linear-gradient(180deg, rgba(210, 24, 114, .17), rgba(210, 24, 114, .04) 55%), var(--bg-2);
+  border-color: rgba(210, 24, 114, .55);
+  box-shadow: 0 26px 64px rgba(210, 24, 114, .16);
+}
+.card-formato.is-destaque .formato-tag { background: var(--grad-amor); border-color: transparent; color: #fff; }
+.card-formato.is-destaque .formato-icone { background: var(--grad-amor); border-color: transparent; color: #fff; }
+
+/* ==========================================================================
+   DIFERENCIAIS
+   ========================================================================== */
+.card-dif {
+  height: 100%;
+  padding: 1.8rem 1.5rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .028), transparent);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-p);
+  transition: var(--trans);
+}
+.card-dif svg {
+  width: 30px; height: 30px;
+  margin-bottom: 1rem;
+  color: var(--magenta-claro);
+  transition: transform .35s ease;
+}
+.card-dif h3 {
+  margin: 0 0 .4rem;
+  font-size: 1.28rem;
+  letter-spacing: .05em;
+  color: #fff;
+}
+.card-dif p { margin: 0; font-size: .82rem; line-height: 1.65; color: var(--texto-suave); }
+.card-dif:hover {
+  transform: translateY(-5px);
+  border-color: rgba(210, 24, 114, .4);
+  background: linear-gradient(180deg, rgba(210, 24, 114, .08), transparent);
+}
+.card-dif:hover svg { transform: scale(1.12) rotate(-4deg); }
+
+/* ==========================================================================
+   13. GALERIA (masonry) + LIGHTBOX
+   ========================================================================== */
+.masonry { columns: 4; column-gap: 1.1rem; }
+.masonry-item {
+  display: block;
+  break-inside: avoid;
+  margin-bottom: 1.1rem;
+  overflow: hidden;
+  border-radius: var(--raio-p);
+  border: 1px solid var(--linha);
+}
+.masonry-item figure { position: relative; margin: 0; }
+.masonry-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: saturate(.85) brightness(.94);
+  transition: transform .8s ease, filter .8s ease;
+}
+.masonry-hover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(9, 9, 11, .38);
+  opacity: 0;
+  transition: opacity var(--trans);
+}
+.masonry-hover svg {
+  width: 44px; height: 44px;
+  padding: 11px;
+  color: #fff;
+  background: rgba(210, 24, 114, .9);
+  border-radius: 50%;
+  transform: scale(.65);
+  transition: transform .35s ease;
+}
+.masonry-item:hover img,
+.masonry-item:focus-visible img { transform: scale(1.06); filter: saturate(1.05) brightness(1); }
+.masonry-item:hover .masonry-hover,
+.masonry-item:focus-visible .masonry-hover { opacity: 1; }
+.masonry-item:hover .masonry-hover svg { transform: scale(1); }
+
+/* Lightbox (construído via JS) */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  background: rgba(5, 5, 8, .93);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .35s ease, visibility .35s ease;
+}
+.lightbox.is-aberto { opacity: 1; visibility: visible; }
+.lightbox-img {
+  max-width: min(92vw, 1200px);
+  max-height: 80vh;
+  border-radius: 12px;
+  border: 1px solid var(--linha);
+  box-shadow: var(--sombra);
+}
+.lightbox-legenda {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: #b9bac6;
+  white-space: nowrap;
+}
+.lightbox-btn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .25);
+  background: rgba(20, 20, 26, .65);
+  color: #fff;
+  cursor: pointer;
+  transition: var(--trans);
+}
+.lightbox-btn svg { width: 22px; height: 22px; }
+.lightbox-btn:hover { background: var(--magenta); border-color: var(--magenta); }
+.lightbox-fechar { top: 1.4rem; right: 1.4rem; }
+.lightbox-ant  { left: 1.4rem;  top: 50%; transform: translateY(-50%); }
+.lightbox-prox { right: 1.4rem; top: 50%; transform: translateY(-50%); }
+
+/* ==========================================================================
+   14. VÍDEOS + MODAL DE VÍDEO
+   ========================================================================== */
+.video-thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--bg-3);
+  cursor: pointer;
+}
+.video-thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  filter: brightness(.82);
+  transition: transform .8s ease, filter .8s ease;
+}
+.play-circulo.grande {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 72px; height: 72px;
+  background: rgba(9, 9, 11, .45);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.play-circulo.grande svg { width: 22px; height: 22px; }
+.video-thumb:hover img { transform: scale(1.05); filter: brightness(1); }
+.video-thumb:hover .play-circulo {
+  background: var(--grad-amor);
+  border-color: transparent;
+  box-shadow: 0 0 0 12px rgba(210, 24, 114, .18);
+  transform: translate(-50%, -50%) scale(1.06);
+}
+.card-video h3 { margin: 1.15rem 0 .25rem; font-size: 1.45rem; letter-spacing: .05em; color: #fff; }
+.card-video p { margin: 0; font-size: .85rem; color: var(--texto-suave); }
+
+.modal-video {
+  position: fixed;
+  inset: 0;
+  z-index: 3200;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+.modal-video.is-aberto { opacity: 1; }
+.modal-video-fundo {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 5, 8, .92);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+.modal-video-caixa { position: relative; width: min(94vw, 1040px); }
+.modal-video-ratio {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--linha);
+  background: #000;
+  box-shadow: var(--sombra);
+}
+.modal-video-ratio iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.modal-fechar {
+  position: absolute;
+  top: -3.4rem; right: 0;
+  display: grid;
+  place-items: center;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .25);
+  background: rgba(20, 20, 26, .65);
+  color: #fff;
+  cursor: pointer;
+  transition: var(--trans);
+}
+.modal-fechar svg { width: 20px; height: 20px; }
+.modal-fechar:hover { background: var(--magenta); border-color: var(--magenta); }
+
+/* ==========================================================================
+   15. CLIENTES — carrossel infinito
+   ========================================================================== */
+.marquee {
+  overflow: hidden;
+  padding-block: .8rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+.marquee-track {
+  display: flex;
+  gap: 1.2rem;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+.marquee[data-direcao="dir"] .marquee-track { animation-direction: reverse; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+.logo-cli {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 220px; height: 96px;
+  padding: 1rem 1.5rem;
+  border: 1px solid var(--linha);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, .008));
+  transition: var(--trans);
+}
+.logo-cli img {
+  max-width: 100%;
+  max-height: 54px;
+  width: auto; height: auto;
+  object-fit: contain;
+  filter: grayscale(1) brightness(1.7);
+  opacity: .72;
+  transition: var(--trans);
+}
+.logo-cli:hover { border-color: rgba(210, 24, 114, .4); }
+.logo-cli:hover img { filter: none; opacity: 1; }
+
+/* Fallback tipográfico do logo (aparece se o .png faltar) */
+.marca-texto-logo {
+  font-family: var(--f-display);
+  font-size: 1.5rem;
+  letter-spacing: .08em;
+  color: #babbc7;
+  white-space: nowrap;
+  transition: color var(--trans);
+}
+.logo-cli:hover .marca-texto-logo { color: #fff; }
+
+.clientes-mais {
+  margin: 1.8rem 0 0;
+  text-align: center;
+  font-size: .86rem;
+  font-style: italic;
+  color: var(--texto-suave);
+}
+
+/* ==========================================================================
+   16. DEPOIMENTOS — slider
+   ========================================================================== */
+.slider-depo { position: relative; max-width: 860px; margin-inline: auto; }
+.depo-viewport { overflow: hidden; border-radius: var(--raio); }
+.depo-track { display: flex; transition: transform .6s cubic-bezier(.4, 0, .2, 1); }
+
+.depo {
+  position: relative;
+  flex: 0 0 100%;
+  padding: clamp(2.2rem, 5vw, 3.4rem);
+  text-align: center;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .01));
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+}
+.depo-aspas {
+  position: absolute;
+  top: .2rem; left: 1.6rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 6.5rem;
+  line-height: 1;
+  color: rgba(210, 24, 114, .32);
+  pointer-events: none;
+}
+.estrelas { display: inline-flex; gap: .3rem; margin-bottom: 1.15rem; }
+.estrelas svg {
+  width: 17px; height: 17px;
+  fill: var(--dourado);
+  stroke: var(--dourado);
+  stroke-width: 1;
+}
+.depo-texto {
+  max-width: 640px;
+  margin-inline: auto;
+  font-size: clamp(1rem, 2vw, 1.18rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.85;
+  color: #e7e8ef;
+}
+.depo-autor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .95rem;
+  margin-top: 1.7rem;
+}
+.depo-autor img {
+  width: 52px; height: 52px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid rgba(210, 24, 114, .55);
+}
+.depo-autor span { text-align: left; line-height: 1.4; }
+.depo-autor b { display: block; font-size: .92rem; color: #fff; }
+.depo-autor small { font-size: .74rem; color: var(--texto-suave); }
+
+.depo-controles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1.9rem;
+}
+.depo-seta {
+  display: grid;
+  place-items: center;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .22);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: var(--trans);
+}
+.depo-seta svg { width: 20px; height: 20px; }
+.depo-seta:hover { background: var(--magenta); border-color: var(--magenta); }
+.depo-dots { display: flex; gap: .5rem; }
+.depo-dot {
+  width: 9px; height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .25);
+  cursor: pointer;
+  transition: var(--trans);
+}
+.depo-dot:hover { background: rgba(255, 255, 255, .5); }
+.depo-dot.is-ativo { width: 28px; background: var(--grad-amor); }
+
+/* ==========================================================================
+   17. INSTAGRAM
+   ========================================================================== */
+.insta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+.insta-item {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: var(--raio-p);
+  border: 1px solid var(--linha);
+}
+.insta-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: saturate(.9);
+  transition: transform .7s ease, filter .7s ease;
+}
+.insta-hover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, rgba(210, 24, 114, .2), rgba(9, 9, 11, .6));
+  opacity: 0;
+  transition: opacity var(--trans);
+}
+.insta-hover svg { width: 34px; height: 34px; color: #fff; }
+.insta-item:hover img,
+.insta-item:focus-visible img { transform: scale(1.08); filter: saturate(1.05); }
+.insta-item:hover .insta-hover,
+.insta-item:focus-visible .insta-hover { opacity: 1; }
+
+/* ==========================================================================
+   18. CONTATO + FOOTER
+   ========================================================================== */
+.contato-lista {
+  display: grid;
+  gap: .9rem;
+  margin: 1.9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.contato-lista a,
+.contato-static {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, .008));
+  border: 1px solid var(--linha);
+  border-radius: 14px;
+  text-decoration: none;
+  transition: var(--trans);
+}
+.contato-lista a:hover {
+  transform: translateX(5px);
+  border-color: rgba(210, 24, 114, .45);
+  background: linear-gradient(180deg, rgba(210, 24, 114, .08), rgba(255, 255, 255, .008));
+}
+.contato-icone {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  background: rgba(210, 24, 114, .1);
+  border: 1px solid rgba(210, 24, 114, .3);
+  color: var(--magenta-claro);
+}
+.contato-icone svg { width: 22px; height: 22px; }
+.contato-lista b { display: block; font-size: .9rem; color: #fff; line-height: 1.3; }
+.contato-lista small { font-size: .8rem; color: var(--texto-suave); }
+
+/* Formulário */
+.form-amor {
+  padding: clamp(1.7rem, 4vw, 2.5rem);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .012));
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  color-scheme: dark;
+}
+.campo label {
+  display: block;
+  margin-bottom: .45rem;
+  font-size: .66rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #c9cad6;
+}
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: .88rem 1rem;
+  font-family: var(--f-corpo);
+  font-size: .92rem;
+  color: #fff;
+  background: rgba(9, 9, 12, .72);
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+  transition: border-color .3s ease, box-shadow .3s ease;
+}
+.campo ::placeholder { color: var(--texto-suave); opacity: .75; }
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--magenta);
+  box-shadow: 0 0 0 3px rgba(210, 24, 114, .18);
+}
+.campo select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.6rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f2549e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+}
+.campo textarea { resize: vertical; min-height: 112px; }
+.form-nota {
+  margin: .85rem 0 0;
+  text-align: center;
+  font-size: .74rem;
+  color: var(--texto-suave);
+}
+
+/* Mapa */
+.mapa-wrap {
+  margin-top: clamp(2.6rem, 6vw, 4rem);
+  overflow: hidden;
+  border-radius: var(--raio);
+  border: 1px solid var(--linha);
+  box-shadow: var(--sombra);
+}
+.mapa-wrap iframe {
+  display: block;
+  width: 100%;
+  height: 380px;
+  border: 0;
+  filter: grayscale(1) invert(.92) hue-rotate(180deg) contrast(.92) brightness(.92);
+  transition: filter .5s ease;
+}
+.mapa-wrap:hover iframe { filter: grayscale(.25) invert(.92) hue-rotate(180deg) contrast(.95) brightness(.95); }
+
+/* Footer */
+.rodape {
+  position: relative;
+  padding-top: clamp(3.6rem, 7vw, 5rem);
+  background: #060608;
+  border-top: 1px solid var(--linha);
+}
+.rodape::before {
+  content: "";
+  position: absolute;
+  top: -1px; left: 50%;
+  transform: translateX(-50%);
+  width: 170px; height: 2px;
+  background: var(--grad-amor);
+}
+.marca-rodape .marca-img { height: 52px; }
+.rodape-frase {
+  max-width: 330px;
+  margin-top: 1.25rem;
+  font-size: .9rem;
+  line-height: 1.85;
+  color: var(--texto-suave);
+}
+.rodape-social { display: flex; gap: .7rem; margin-top: 1.4rem; }
+.rodape-social a {
+  display: grid;
+  place-items: center;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--linha);
+  color: #d6d7e0;
+  transition: var(--trans);
+}
+.rodape-social svg { width: 18px; height: 18px; }
+.rodape-social a:hover {
+  background: var(--grad-amor);
+  border-color: transparent;
+  color: #fff;
+  transform: translateY(-3px);
+}
+.rodape-titulo {
+  margin-bottom: 1.1rem;
+  font-size: 1.18rem;
+  letter-spacing: .12em;
+  color: #fff;
+}
+.rodape-menu {
+  display: grid;
+  gap: .55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rodape-menu a {
+  font-size: .88rem;
+  color: var(--texto-suave);
+  text-decoration: none;
+  transition: color .3s ease, padding-left .3s ease;
+}
+.rodape-menu a:hover { color: var(--magenta-claro); padding-left: 5px; }
+.rodape-static { font-size: .88rem; color: var(--texto-suave); }
+
+.rodape-baixo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .6rem 1.5rem;
+  margin-top: clamp(2.6rem, 6vw, 4rem);
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--linha);
+  font-size: .78rem;
+  color: var(--texto-suave);
+}
+.rodape-baixo p { margin: 0; }
+.rodape-feito { display: inline-flex; align-items: center; gap: .45rem; }
+.mini-coracao {
+  width: 14px; height: 14px;
+  color: var(--magenta-claro);
+  fill: var(--magenta-claro);
+  animation: batida 1.6s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   19. FLUTUANTES + SISTEMA DE REVEAL / PARALLAX
+   ========================================================================== */
+.zap-flutuante {
+  position: fixed;
+  right: 1.4rem; bottom: 1.4rem;
+  z-index: 1500;
+  display: grid;
+  place-items: center;
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 14px 34px rgba(37, 211, 102, .35);
+  transition: var(--trans);
+}
+.zap-flutuante svg { width: 30px; height: 30px; }
+.zap-flutuante:hover { color: #fff; transform: translateY(-4px) scale(1.04); }
+.zap-pulso {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background: rgba(37, 211, 102, .45);
+  animation: pulso 2.3s ease-out infinite;
+}
+@keyframes pulso {
+  from { transform: scale(1); opacity: .65; }
+  to   { transform: scale(1.9); opacity: 0; }
+}
+.zap-tooltip {
+  position: absolute;
+  right: calc(100% + .9rem);
+  top: 50%;
+  padding: .5rem .95rem;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  white-space: nowrap;
+  color: #eceff5;
+  background: #14141a;
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+  opacity: 0;
+  transform: translate(8px, -50%);
+  transition: var(--trans);
+  pointer-events: none;
+}
+.zap-flutuante:hover .zap-tooltip { opacity: 1; transform: translate(0, -50%); }
+
+.topo-btn {
+  position: fixed;
+  right: 1.55rem; bottom: 6.8rem;
+  z-index: 1500;
+  display: grid;
+  place-items: center;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--linha);
+  background: rgba(14, 14, 19, .82);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: var(--trans);
+}
+.topo-btn svg { width: 20px; height: 20px; }
+.topo-btn.is-visivel { opacity: 1; visibility: visible; transform: none; }
+.topo-btn:hover { background: var(--grad-amor); border-color: transparent; }
+
+/* Reveal ao rolar (via IntersectionObserver) — combinável com parallax (--par) */
+.revela {
+  opacity: 0;
+  transform: translate3d(0, calc(34px + var(--par, 0px)), 0);
+  transition: opacity .9s cubic-bezier(.22, .61, .36, 1), transform .9s cubic-bezier(.22, .61, .36, 1);
+  transition-delay: var(--d, 0s);
+  will-change: opacity, transform;
+}
+.revela[data-revela="esquerda"] { transform: translate3d(-46px, var(--par, 0px), 0); }
+.revela[data-revela="direita"]  { transform: translate3d(46px,  var(--par, 0px), 0); }
+.revela[data-revela="zoom"]     { transform: translate3d(0, var(--par, 0px), 0) scale(.94); }
+.revela.is-visivel { opacity: 1; transform: translate3d(0, var(--par, 0px), 0); }
+.revela.is-visivel[data-revela="zoom"] { transform: translate3d(0, var(--par, 0px), 0) scale(1); }
+
+/* Parallax puro (elementos sem .revela) */
+[data-parallax]:not(.revela) {
+  transform: translate3d(0, var(--par, 0px), 0);
+  transition: transform .9s cubic-bezier(.22, .61, .36, 1);
+  will-change: transform;
+}
+
+/* ==========================================================================
+   20. RESPONSIVO + PREFERÊNCIAS DE MOVIMENTO
+   ========================================================================== */
+@media (min-width: 1200px) {
+  .hamburguer { display: none; }
+}
+
+@media (max-width: 1199.98px) {
+  .menu { display: none; }
+  .hamburguer { display: flex; }
+  .masonry { columns: 3; }
+}
+
+@media (max-width: 991.98px) {
+  :root { --topo-h: 76px; }
+  .hero-porfavor { margin-left: clamp(3rem, 18vw, 10rem); }
+  .hero-stats li { padding-right: 1.8rem; margin-right: 1.8rem; }
+  .sobre-midia { margin-top: 1rem; }
+  .exp-midia { margin-bottom: 1.5rem; }
+  .insta-grid { gap: .8rem; }
+  .marca-dagua { opacity: .8; }
+}
+
+@media (max-width: 767.98px) {
+  .hero { min-height: 100svh; }
+  .hero-veu { width: 42vw; opacity: .75; }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.4rem 1.5rem;
+  }
+  .hero-stats li { padding-right: 0; margin-right: 0; border-right: 0; }
+  .hero-rolar { display: none; }
+  .masonry { columns: 2; column-gap: .8rem; }
+  .masonry-item { margin-bottom: .8rem; }
+  .generos { grid-template-columns: 1fr; }
+  .insta-grid { grid-template-columns: repeat(2, 1fr); }
+  .exp-cartao-vidro { position: static; margin-top: 1rem; max-width: none; }
+  .lightbox { padding: 1rem; }
+  .lightbox-ant  { left: .6rem; }
+  .lightbox-prox { right: .6rem; }
+  .lightbox-btn { width: 44px; height: 44px; }
+  .modal-fechar { top: -3.2rem; }
+  .zap-tooltip { display: none; }
+  .mapa-wrap iframe { height: 300px; }
+  .rodape-baixo { justify-content: center; text-align: center; }
+}
+
+@media (max-width: 479.98px) {
+  .topo-acoes .btn-compacto { display: none; }
+  .hero-acoes .btn-amor,
+  .hero-acoes .btn-fantasma { width: 100%; }
+  .depo-aspas { font-size: 4.5rem; left: 1rem; }
+}
+
+/* Respeita usuários que preferem menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001s !important;
+  }
+  .entra-cima, .revela { opacity: 1 !important; transform: none !important; }
+  .hero-video { display: none; }
+  .marquee-track {
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: none;
+  }
+  .marquee { mask-image: none; -webkit-mask-image: none; }
+}
+
+  </style>
+  <noscript>
+    <style>
+      .preloader { display: none !important; }
+      .revela, .entra-cima { opacity: 1 !important; transform: none !important; animation: none !important; }
+    </style>
+  </noscript>
+
+  <!-- ============ DADOS ESTRUTURADOS (Schema.org) ============ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicGroup",
+    "name": "Banda Mais Amor Por Favor",
+    "alternateName": "+Amor Por Favor",
+    "slogan": "Mais que uma banda, uma causa e um propósito.",
+    "description": "Banda de música ao vivo para casamentos, eventos corporativos, formaturas e festas. Há mais de uma década levando música, amor e alegria para eventos em todo o Brasil.",
+    "url": "https://www.bandamaisamor.com.br/",
+    "logo": "https://www.bandamaisamor.com.br/assets/images/logo-branca.png",
+    "image": "https://www.bandamaisamor.com.br/assets/images/og-image.jpg",
+    "genre": ["Pop Rock", "Samba", "Pagode", "Sertanejo", "Funk", "Forró", "MPB", "Rock", "Flashback", "Internacional"],
+    "telephone": "+55-51-99513-1511",
+    "email": "contato@bandamaisamor.com.br",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Porto Alegre",
+      "addressRegion": "RS",
+      "addressCountry": "BR"
+    },
+    "areaServed": { "@type": "Country", "name": "Brasil" },
+    "sameAs": ["https://www.instagram.com/bandamaisamor/"],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+55-51-99513-1511",
+      "contactType": "reservas e orçamentos",
+      "availableLanguage": "Portuguese"
+    }
+  }
+  </script>
+</head>
+
+<body>
+
+  <!-- ============ SPRITE DE ÍCONES SVG (decorativos) ============ -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-coracao" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+    <symbol id="i-sorriso" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></symbol>
+    <symbol id="i-foguete" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-musica" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="i-microfone" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></symbol>
+    <symbol id="i-estrela" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+    <symbol id="i-brilho" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></symbol>
+    <symbol id="i-usuarios" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-raio" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+    <symbol id="i-premio" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></symbol>
+    <symbol id="i-ajustes" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol>
+    <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-camadas" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></symbol>
+    <symbol id="i-luz" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+    <symbol id="i-seta-dir" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+    <symbol id="i-chevron-cima" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></symbol>
+    <symbol id="i-chevron-esq" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
+    <symbol id="i-chevron-dir" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
+    <symbol id="i-fechar" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></symbol>
+  </svg>
+
+  <!-- ============ ACESSIBILIDADE: PULAR PARA O CONTEÚDO ============ -->
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-marca">
+      <svg class="preloader-coracao" aria-hidden="true"><use href="#i-coracao"/></svg>
+      <span class="preloader-texto">carregando com amor<i>.</i><i>.</i><i>.</i></span>
+    </div>
+  </div>
+
+  <!-- ============ HEADER / NAVBAR ============ -->
+  <header class="topo" id="topo">
+    <div class="container-xl topo-inner">
+
+      <!-- Logo (imagem + fallback tipográfico automático) -->
+      <a class="marca" href="#inicio" aria-label="Banda Mais Amor Por Favor — Início">
+        <img class="marca-img" src="assets/images/logo-branca.png" alt="Banda Mais Amor Por Favor" width="150" height="52" data-ph="marca">
+        <span class="marca-texto" hidden>
+          <small>Banda</small>
+          <strong>+Am<span class="coracao-o"><span class="visually-hidden">o</span><svg class="ico-coracao" aria-hidden="true"><use href="#i-coracao"/></svg></span>r</strong>
+          <em>por favor</em>
+        </span>
+      </a>
+
+      <!-- Menu desktop -->
+      <nav class="menu" aria-label="Navegação principal">
+        <ul>
+          <li><a class="menu-link is-ativo" href="#inicio">Início</a></li>
+          <li><a class="menu-link" href="#a-banda">A Banda</a></li>
+          <li><a class="menu-link" href="#experiencia">Experiência</a></li>
+          <li><a class="menu-link" href="#eventos">Eventos</a></li>
+          <li><a class="menu-link" href="#repertorio">Repertório</a></li>
+          <li><a class="menu-link" href="#galeria">Galeria</a></li>
+          <li><a class="menu-link" href="#clientes">Clientes</a></li>
+          <li><a class="menu-link" href="#depoimentos">Depoimentos</a></li>
+          <li><a class="menu-link" href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="topo-acoes">
+        <a href="#contato" class="btn-amor btn-compacto">Solicitar Orçamento</a>
+        <button class="hamburguer" id="btnMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Abrir menu de navegação">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ MENU MOBILE (tela cheia) ============ -->
+  <div class="menu-mobile" id="menuMobile" aria-hidden="true">
+    <div class="menu-mobile-fundo" aria-hidden="true"></div>
+    <nav class="menu-mobile-inner" aria-label="Navegação mobile">
+      <ul>
+        <li style="--i:1"><a href="#inicio">Início</a></li>
+        <li style="--i:2"><a href="#a-banda">A Banda</a></li>
+        <li style="--i:3"><a href="#experiencia">Experiência</a></li>
+        <li style="--i:4"><a href="#eventos">Eventos</a></li>
+        <li style="--i:5"><a href="#repertorio">Repertório</a></li>
+        <li style="--i:6"><a href="#galeria">Galeria</a></li>
+        <li style="--i:7"><a href="#clientes">Clientes</a></li>
+        <li style="--i:8"><a href="#depoimentos">Depoimentos</a></li>
+        <li style="--i:9"><a href="#contato">Contato</a></li>
+      </ul>
+      <a href="#contato" class="btn-amor menu-mobile-cta" style="--i:10">Solicitar Orçamento</a>
+      <div class="menu-mobile-social" style="--i:11">
+        <a href="https://www.instagram.com/bandamaisamor/" target="_blank" rel="noopener" aria-label="Instagram da banda"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
+        <a href="https://wa.me/5551995131511" target="_blank" rel="noopener" aria-label="WhatsApp da banda"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="conteudo">
+
+    <!-- ==================================================================
+         HERO — VÍDEO EM TELA CHEIA
+    =================================================================== -->
+    <section class="hero" id="inicio">
+
+      <!-- Mídia de fundo: pôster + vídeo (o vídeo cobre o pôster ao tocar) -->
+      <div class="hero-media" aria-hidden="true">
+        <img class="hero-poster-img" src="assets/images/hero-poster.jpg" alt="" width="1920" height="1080" fetchpriority="high" data-ph="hero">
+        <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/images/hero-poster.jpg" tabindex="-1">
+          <source src="assets/video/hero-video.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <!-- Overlay preto ~45% + vinhetas -->
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <!-- Véu magenta translúcido (assinatura visual da marca) -->
+      <div class="hero-veu" aria-hidden="true"></div>
+
+      <div class="container-xl hero-conteudo">
+        <p class="hero-cartola entra-cima" style="--d:.05s">
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          Mais que uma banda &mdash; uma causa e um propósito
+        </p>
+
+        <h1 class="hero-titulo">
+          <span class="hero-banda entra-cima" style="--d:.15s">Banda</span>
+          <span class="hero-amor entra-cima" style="--d:.3s">Mais&nbsp;Am<span class="coracao-o"><span class="visually-hidden">o</span><svg class="ico-coracao" aria-hidden="true"><use href="#i-coracao"/></svg></span>r</span>
+          <span class="hero-porfavor entra-cima" style="--d:.5s">por favor</span>
+        </h1>
+
+        <p class="hero-sub entra-cima" style="--d:.65s">
+          Há mais de 10 anos levando música, amor e alegria para eventos inesquecíveis
+          &mdash; do &ldquo;sim&rdquo; de um casamento à energia da sua confraternização.
+        </p>
+
+        <div class="hero-acoes entra-cima" style="--d:.8s">
+          <a href="#contato" class="btn-amor">Solicitar Orçamento</a>
+          <button type="button" class="btn-fantasma btn-play" data-video-id="nFEuorswiuk">
+            <span class="play-circulo" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+            Assistir ao Vídeo
+          </button>
+        </div>
+
+        <ul class="hero-stats entra-cima" style="--d:.95s" role="list">
+          <li>
+            <span class="stat-topo"><span class="stat-num" data-contar="10">0</span><span class="stat-mais">+</span></span>
+            <small>anos de história</small>
+          </li>
+          <li>
+            <span class="stat-topo stat-palavra">Centenas</span>
+            <small>de eventos realizados</small>
+          </li>
+          <li>
+            <span class="stat-topo"><span class="stat-num" data-contar="12">0</span><span class="stat-mais">+</span></span>
+            <small>grandes marcas atendidas</small>
+          </li>
+          <li>
+            <span class="stat-topo stat-palavra">Casamentos</span>
+            <small>corporativo &middot; formaturas &middot; festas</small>
+          </li>
+        </ul>
+      </div>
+
+      <a href="#a-banda" class="hero-rolar" aria-label="Rolar para a próxima seção">
+        <span class="mouse" aria-hidden="true"><span class="mouse-roda"></span></span>
+        <small>role para descobrir</small>
+      </a>
+    </section>
+
+    <!-- ==================================================================
+         A BANDA / SOBRE — "Mais que um show. Um propósito."
+    =================================================================== -->
+    <section class="secao secao-sobre" id="a-banda">
+      <span class="marca-dagua" aria-hidden="true">Amor</span>
+      <div class="container-xl">
+        <div class="row align-items-center g-5">
+
+          <div class="col-lg-6 order-lg-2">
+            <div class="secao-cabeca revela">
+              <span class="cartola-script">quem somos</span>
+              <h2 class="titulo">Mais que um show.<br><span class="grifo">Um propósito.</span></h2>
+            </div>
+            <div class="sobre-texto">
+              <p class="revela" style="--d:.1s">
+                Ao longo de mais de uma década de estrada, entendemos algo que transformou para
+                sempre a nossa forma de subir ao palco: <strong>nós não fazemos apenas shows &mdash;
+                nós fazemos parte da vida das pessoas.</strong>
+              </p>
+              <p class="revela" style="--d:.2s">
+                Estamos ao lado dos nossos clientes nos capítulos que ninguém esquece: o dia do
+                &ldquo;sim&rdquo;, a conquista do diploma, a celebração de um ano inteiro de trabalho,
+                o aniversário de quem se ama. É por isso que levamos a nossa missão com tanta
+                responsabilidade e carinho &mdash; para transformar um momento especial em uma
+                experiência única e inesquecível.
+              </p>
+              <p class="revela" style="--d:.3s">
+                Não escolhemos o mercado de eventos. <strong>O mercado de eventos nos escolheu.</strong>
+                E é para honrar essa confiança, construída em shows por todo o Brasil, que entramos
+                em cada apresentação como se fosse a primeira.
+              </p>
+              <p class="assinatura revela" style="--d:.4s">
+                com amor, <span>Banda Mais Amor Por Favor</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="col-lg-6 order-lg-1">
+            <div class="sobre-midia revela" data-revela="zoom">
+              <figure class="sobre-foto sobre-foto-1" data-parallax="0.06">
+                <img src="assets/images/sobre-01.jpg" alt="Banda Mais Amor Por Favor no palco durante uma apresentação" width="900" height="1100" loading="lazy" decoding="async">
+              </figure>
+              <figure class="sobre-foto sobre-foto-2" data-parallax="-0.05">
+                <img src="assets/images/sobre-02.jpg" alt="Convidados celebrando na pista de dança em evento com a banda" width="700" height="500" loading="lazy" decoding="async">
+              </figure>
+              <div class="selo-giratorio" aria-hidden="true">
+                <svg viewBox="0 0 120 120" class="selo-anel">
+                  <defs><path id="circuloSelo" d="M 60,60 m -45,0 a 45,45 0 1,1 90,0 a 45,45 0 1,1 -90,0"/></defs>
+                  <text><textPath href="#circuloSelo">MAIS AMOR POR FAVOR &bull; 10 ANOS DE M&Uacute;SICA &bull; </textPath></text>
+                </svg>
+                <svg class="selo-coracao"><use href="#i-coracao"/></svg>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         PILARES — Amor · Alegria · Energia · Responsabilidade
+    =================================================================== -->
+    <section class="secao secao-pilares" aria-label="Os pilares da banda">
+      <div class="container-xl">
+        <div class="row g-4">
+
+          <div class="col-md-6 col-xl-3">
+            <article class="card-pilar revela" style="--d:.05s">
+              <span class="pilar-icone" aria-hidden="true"><svg><use href="#i-coracao"/></svg></span>
+              <h3>Amor</h3>
+              <p>O sentimento que dá nome à banda e conduz cada apresentação, do primeiro acorde ao último bis.</p>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-xl-3">
+            <article class="card-pilar revela" style="--d:.15s">
+              <span class="pilar-icone" aria-hidden="true"><svg><use href="#i-sorriso"/></svg></span>
+              <h3>Alegria</h3>
+              <p>Nossa missão é contagiar: transformar convidados em plateia e plateia em festa.</p>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-xl-3">
+            <article class="card-pilar revela" style="--d:.25s">
+              <span class="pilar-icone" aria-hidden="true"><svg><use href="#i-foguete"/></svg></span>
+              <h3>Energia</h3>
+              <p>Um show intenso do início ao fim, com repertório e performance que não deixam ninguém parado.</p>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-xl-3">
+            <article class="card-pilar revela" style="--d:.35s">
+              <span class="pilar-icone" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+              <h3>Responsabilidade</h3>
+              <p>Cada evento é único e irrepetível. Tratamos cada detalhe com o profissionalismo que o seu momento merece.</p>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         EXPERIÊNCIA + INTERATIVIDADE
+    =================================================================== -->
+    <section class="secao secao-experiencia" id="experiencia">
+      <div class="container-xl">
+        <div class="row align-items-center g-5">
+
+          <div class="col-lg-6">
+            <div class="exp-midia">
+              <figure class="exp-foto exp-foto-1 revela" data-revela="esquerda" data-parallax="0.05">
+                <img src="assets/images/experiencia-01.jpg" alt="Vocalista da banda interagindo com o público no meio da pista" width="900" height="1150" loading="lazy" decoding="async">
+              </figure>
+              <figure class="exp-foto exp-foto-2 revela" data-revela="esquerda" style="--d:.15s" data-parallax="-0.04">
+                <img src="assets/images/experiencia-02.jpg" alt="Naipe de metais da banda durante show em evento corporativo" width="900" height="700" loading="lazy" decoding="async">
+              </figure>
+              <div class="exp-cartao-vidro revela" style="--d:.3s">
+                <svg aria-hidden="true"><use href="#i-brilho"/></svg>
+                <strong>Pioneiros em interatividade</strong>
+                <small>o show acontece no palco &mdash; e no meio da pista</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="secao-cabeca revela">
+              <span class="cartola-script">experiência</span>
+              <h2 class="titulo">Uma década transformando<br>eventos em <span class="grifo">memórias.</span></h2>
+            </div>
+            <p class="revela" style="--d:.1s">
+              Fomos pioneiros em levar o show para além do palco. Descer para o meio da pista,
+              colocar o público para cantar junto e fazer cada convidado se sentir parte da
+              apresentação é a nossa marca registrada.
+            </p>
+            <p class="revela" style="--d:.2s">
+              E fazemos isso com um cuidado que faz toda a diferença: a performance existe para
+              direcionar os holofotes às <strong>verdadeiras estrelas da noite</strong> &mdash;
+              os anfitriões, os gestores, os colaboradores e os convidados.
+            </p>
+            <ul class="lista-check revela" style="--d:.3s" role="list">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> Show no palco e no meio da pista</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> Público como parte do espetáculo</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> Leitura de pista em tempo real</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg> Condução elegante do início ao fim do evento</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Faixa de números -->
+      <div class="faixa-stats">
+        <div class="container-xl">
+          <div class="row g-4 text-center">
+            <div class="col-6 col-lg-3">
+              <div class="stat-box revela" style="--d:.05s">
+                <span class="stat-grande"><span data-contar="10">0</span>+</span>
+                <small>anos de palco</small>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="stat-box revela" style="--d:.15s">
+                <span class="stat-grande"><span data-contar="4">0</span></span>
+                <small>formatos de show</small>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="stat-box revela" style="--d:.25s">
+                <span class="stat-grande"><span data-contar="100">0</span>%</span>
+                <small>repertório sob medida</small>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="stat-box revela" style="--d:.35s">
+                <span class="stat-grande"><span data-contar="12">0</span>+</span>
+                <small>grandes marcas atendidas</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         EVENTOS — Onde a banda atua
+    =================================================================== -->
+    <section class="secao secao-eventos" id="eventos">
+      <span class="marca-dagua" aria-hidden="true">Eventos</span>
+      <div class="container-xl">
+        <div class="secao-cabeca centro revela">
+          <span class="cartola-script">onde atuamos</span>
+          <h2 class="titulo">Um show para cada <span class="grifo">momento.</span></h2>
+          <p class="lide">Do altar ao palco corporativo, adaptamos formato, repertório e energia para o perfil de cada celebração.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <article class="card-evento revela" style="--d:.05s">
+              <figure><img src="assets/images/evento-casamento.jpg" alt="Casal dançando em casamento com música ao vivo da banda" width="800" height="1000" loading="lazy" decoding="async"></figure>
+              <div class="card-evento-corpo">
+                <h3>Casamentos</h3>
+                <p>Da cerimônia à pista lotada: trilha sonora sob medida para o dia mais importante do casal.</p>
+                <a href="#contato" class="link-seta">Solicitar orçamento <svg aria-hidden="true"><use href="#i-seta-dir"/></svg></a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <article class="card-evento revela" style="--d:.15s">
+              <figure><img src="assets/images/evento-corporativo.jpg" alt="Show da banda em confraternização corporativa" width="800" height="1000" loading="lazy" decoding="async"></figure>
+              <div class="card-evento-corpo">
+                <h3>Eventos Corporativos</h3>
+                <p>Confraternizações, convenções e lançamentos com a energia que a sua marca merece.</p>
+                <a href="#contato" class="link-seta">Solicitar orçamento <svg aria-hidden="true"><use href="#i-seta-dir"/></svg></a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <article class="card-evento revela" style="--d:.25s">
+              <figure><img src="assets/images/evento-formatura.jpg" alt="Formandos celebrando em baile de formatura com a banda" width="800" height="1000" loading="lazy" decoding="async"></figure>
+              <div class="card-evento-corpo">
+                <h3>Formaturas</h3>
+                <p>A celebração de uma grande conquista pede um show à altura do momento.</p>
+                <a href="#contato" class="link-seta">Solicitar orçamento <svg aria-hidden="true"><use href="#i-seta-dir"/></svg></a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <article class="card-evento revela" style="--d:.05s">
+              <figure><img src="assets/images/evento-aniversario.jpg" alt="Festa de aniversário animada pela banda" width="800" height="1000" loading="lazy" decoding="async"></figure>
+              <div class="card-evento-corpo">
+                <h3>Aniversários</h3>
+                <p>Festas particulares com clima de show e repertório com a cara do anfitrião.</p>
+                <a href="#contato" class="link-seta">Solicitar orçamento <svg aria-hidden="true"><use href="#i-seta-dir"/></svg></a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <article class="card-evento revela" style="--d:.15s">
+              <figure><img src="assets/images/evento-recepcao.jpg" alt="Formato acústico da banda em recepção elegante" width="800" height="1000" loading="lazy" decoding="async"></figure>
+              <div class="card-evento-corpo">
+                <h3>Recepções &amp; Lounge</h3>
+                <p>Voz e violão, formato acústico e som instrumental para recepções sofisticadas.</p>
+                <a href="#contato" class="link-seta">Solicitar orçamento <svg aria-hidden="true"><use href="#i-seta-dir"/></svg></a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <article class="card-evento revela" style="--d:.25s">
+              <figure><img src="assets/images/evento-premium.jpg" alt="Grande estrutura de palco em evento privado premium" width="800" height="1000" loading="lazy" decoding="async"></figure>
+              <div class="card-evento-corpo">
+                <h3>Eventos Privados</h3>
+                <p>Experiências exclusivas e personalizadas, planejadas nos mínimos detalhes.</p>
+                <a href="#contato" class="link-seta">Solicitar orçamento <svg aria-hidden="true"><use href="#i-seta-dir"/></svg></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         REPERTÓRIO / SET LIST
+    =================================================================== -->
+    <section class="secao secao-repertorio" id="repertorio">
+      <span class="marca-dagua" aria-hidden="true">M&uacute;sica</span>
+      <div class="container-xl">
+        <div class="row g-5 align-items-center">
+
+          <div class="col-lg-5">
+            <div class="secao-cabeca revela">
+              <span class="cartola-script">repertório</span>
+              <h2 class="titulo">Um set list com a<br>cara da <span class="grifo">sua festa.</span></h2>
+            </div>
+            <p class="revela" style="--d:.1s">
+              Do pop rock ao forró, do samba ao funk, do sertanejo universitário ao
+              &ldquo;modão raiz&rdquo;: nosso repertório é construído a cada show, sob medida
+              para o perfil do público, a faixa etária dos convidados e o clima do evento.
+            </p>
+            <p class="revela" style="--d:.2s">
+              O resultado? Um set list exclusivo, pensado para a sua celebração
+              &mdash; e uma pista que não esvazia.
+            </p>
+            <div class="nota-set revela" style="--d:.3s">
+              <svg aria-hidden="true"><use href="#i-musica"/></svg>
+              <p><strong>Tem uma música especial?</strong> Conte pra gente. Montamos o repertório junto com você para que cada detalhe tenha significado.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="generos" role="list">
+              <div class="chip-genero revela" role="listitem" style="--d:.05s"><svg aria-hidden="true"><use href="#i-musica"/></svg><b>Pop Rock</b><small>hinos de todas as gerações</small></div>
+              <div class="chip-genero revela" role="listitem" style="--d:.1s"><svg aria-hidden="true"><use href="#i-musica"/></svg><b>Samba</b><small>do raiz ao contemporâneo</small></div>
+              <div class="chip-genero revela" role="listitem" style="--d:.15s"><svg aria-hidden="true"><use href="#i-musica"/></svg><b>Pagode</b><small>roda de amigos, pista cheia</small></div>
+              <div class="chip-genero revela" role="listitem" style="--d:.2s"><svg aria-hidden="true"><use href="#i-musica"/></svg><b>Sertanejo</b><small>do universitário ao modão</small></div>
+              <div class="chip-genero revela" role="listitem" style="--d:.25s"><svg aria-hidden="true"><use href="#i-musica"/></svg><b>Funk</b><small>pra ninguém ficar parado</small></div>
+              <div class="chip-genero revela" role="listitem" style="--d:.3s"><svg aria-hidden="true"><use href="#i-musica"/></svg><b>Forró</b><small>arrasta-pé garantido</small></div>
+              <div class="chip-genero revela" role="listitem" style="--d:.35s"><svg aria-hidden="true"><use href="#i-musica"/></svg><b>MPB</b><small>clássicos da música brasileira</small></div>
+              <div class="chip-genero revela" role="listitem" style="--d:.4s"><svg aria-hidden="true"><use href="#i-musica"/></svg><b>Flashback</b><small>anos 70, 80 e 90</small></div>
+              <div class="chip-genero revela" role="listitem" style="--d:.45s"><svg aria-hidden="true"><use href="#i-musica"/></svg><b>Rock</b><small>nacional e internacional</small></div>
+              <div class="chip-genero revela" role="listitem" style="--d:.5s"><svg aria-hidden="true"><use href="#i-musica"/></svg><b>Internacional</b><small>hits de todos os tempos</small></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         FORMATOS / ORÇAMENTOS
+    =================================================================== -->
+    <section class="secao secao-formatos" id="formatos">
+      <div class="container-xl">
+        <div class="secao-cabeca centro revela">
+          <span class="cartola-script">formatos</span>
+          <h2 class="titulo">O show na medida do <span class="grifo">seu evento.</span></h2>
+          <p class="lide">De recepções intimistas a grandes palcos: estrutura musical e equipe dimensionadas para cada demanda do segmento de eventos.</p>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+
+          <div class="col-md-6 col-xl-3">
+            <article class="card-formato revela" style="--d:.05s">
+              <span class="formato-icone" aria-hidden="true"><svg><use href="#i-musica"/></svg></span>
+              <h3>Pocket Show</h3>
+              <p class="formato-desc">Formato compacto com até 4 músicos e a mesma energia da banda completa.</p>
+              <ul role="list">
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg> Até 4 músicos no palco</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg> Estrutura enxuta e ágil</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg> Ideal para aniversários e festas particulares</li>
+              </ul>
+              <a href="#contato" class="btn-contorno">Solicitar orçamento</a>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-xl-3">
+            <article class="card-formato revela" style="--d:.15s">
+              <span class="formato-tag">carro-chefe</span>
+              <span class="formato-icone" aria-hidden="true"><svg><use href="#i-microfone"/></svg></span>
+              <h3>Standard</h3>
+              <p class="formato-desc">A formação completa da Mais Amor, com toda a interatividade que é a nossa marca.</p>
+              <ul role="list">
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg> Banda completa</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg> Repertório sob medida</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg> Perfeito para casamentos, corporativos e formaturas</li>
+              </ul>
+              <a href="#contato" class="btn-contorno">Solicitar orçamento</a>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-xl-3">
+            <article class="card-formato is-destaque revela" style="--d:.25s">
+              <span class="formato-tag">experiência máxima</span>
+              <span class="formato-icone" aria-hidden="true"><svg><use href="#i-estrela"/></svg></span>
+              <h3>Premium</h3>
+              <p class="formato-desc">Um show à parte, criado para grandes estruturas, grandes palcos e grandes públicos.</p>
+              <ul role="list">
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg> Super banda com 3 vocalistas</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg> Naipe de metais</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg> Percussão completa</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg> Toda a energia da Mais Amor</li>
+              </ul>
+              <a href="#contato" class="btn-amor w-100 text-center">Solicitar orçamento</a>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-xl-3">
+            <article class="card-formato revela" style="--d:.35s">
+              <span class="formato-icone" aria-hidden="true"><svg><use href="#i-brilho"/></svg></span>
+              <h3>Receptivo / Acústico</h3>
+              <p class="formato-desc">Elegância em formato reduzido para recepções, coquetéis e ambientes lounge.</p>
+              <ul role="list">
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg> Voz cantada ou instrumental</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg> Ideal para welcome &amp; coquetéis</li>
+                <li><svg aria-hidden="true"><use href="#i-check"/></svg> Clima sofisticado</li>
+              </ul>
+              <a href="#contato" class="btn-contorno">Solicitar orçamento</a>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         DIFERENCIAIS
+    =================================================================== -->
+    <section class="secao secao-diferenciais" id="diferenciais">
+      <div class="container-xl">
+        <div class="secao-cabeca centro revela">
+          <span class="cartola-script">diferenciais</span>
+          <h2 class="titulo">Por que a <span class="grifo">Mais Amor?</span></h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-6 col-md-4 col-xl-3"><article class="card-dif revela" style="--d:.05s"><svg aria-hidden="true"><use href="#i-usuarios"/></svg><h3>Interatividade pioneira</h3><p>O público faz parte do show, do palco à pista.</p></article></div>
+          <div class="col-6 col-md-4 col-xl-3"><article class="card-dif revela" style="--d:.1s"><svg aria-hidden="true"><use href="#i-raio"/></svg><h3>Energia contagiante</h3><p>Intensidade do primeiro acorde ao último bis.</p></article></div>
+          <div class="col-6 col-md-4 col-xl-3"><article class="card-dif revela" style="--d:.15s"><svg aria-hidden="true"><use href="#i-premio"/></svg><h3>Equipe experiente</h3><p>Músicos e produção com mais de uma década de estrada.</p></article></div>
+          <div class="col-6 col-md-4 col-xl-3"><article class="card-dif revela" style="--d:.2s"><svg aria-hidden="true"><use href="#i-ajustes"/></svg><h3>Show personalizado</h3><p>Repertório e formato moldados para o seu evento.</p></article></div>
+          <div class="col-6 col-md-4 col-xl-3"><article class="card-dif revela" style="--d:.25s"><svg aria-hidden="true"><use href="#i-relogio"/></svg><h3>Pontualidade</h3><p>Profissionalismo em cada etapa, do contrato ao palco.</p></article></div>
+          <div class="col-6 col-md-4 col-xl-3"><article class="card-dif revela" style="--d:.3s"><svg aria-hidden="true"><use href="#i-camadas"/></svg><h3>Estrutura completa</h3><p>Formatos dimensionados para cada porte de evento.</p></article></div>
+          <div class="col-6 col-md-4 col-xl-3"><article class="card-dif revela" style="--d:.35s"><svg aria-hidden="true"><use href="#i-volume"/></svg><h3>Qualidade sonora</h3><p>Equipamentos e técnica à altura de grandes palcos.</p></article></div>
+          <div class="col-6 col-md-4 col-xl-3"><article class="card-dif revela" style="--d:.4s"><svg aria-hidden="true"><use href="#i-luz"/></svg><h3>Iluminação cênica</h3><p>Luz pensada para valorizar cada momento da festa.</p></article></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         GALERIA — Masonry + Lightbox
+    =================================================================== -->
+    <section class="secao secao-galeria" id="galeria">
+      <span class="marca-dagua" aria-hidden="true">Momentos</span>
+      <div class="container-xl">
+        <div class="secao-cabeca centro revela">
+          <span class="cartola-script">galeria</span>
+          <h2 class="titulo">A festa vista de <span class="grifo">perto.</span></h2>
+          <p class="lide">Clique nas fotos para ampliar.</p>
+        </div>
+
+        <div class="masonry" id="galeriaGrid">
+          <a class="masonry-item revela" href="assets/images/galeria-01.jpg" style="--d:.02s"><figure><img src="assets/images/galeria-01.jpg" alt="Banda Mais Amor Por Favor — momento de show 01" width="800" height="1000" loading="lazy" decoding="async"><span class="masonry-hover" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span></figure></a>
+          <a class="masonry-item revela" href="assets/images/galeria-02.jpg" style="--d:.04s"><figure><img src="assets/images/galeria-02.jpg" alt="Banda Mais Amor Por Favor — momento de show 02" width="800" height="600" loading="lazy" decoding="async"><span class="masonry-hover" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span></figure></a>
+          <a class="masonry-item revela" href="assets/images/galeria-03.jpg" style="--d:.06s"><figure><img src="assets/images/galeria-03.jpg" alt="Banda Mais Amor Por Favor — momento de show 03" width="800" height="800" loading="lazy" decoding="async"><span class="masonry-hover" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span></figure></a>
+          <a class="masonry-item revela" href="assets/images/galeria-04.jpg" style="--d:.08s"><figure><img src="assets/images/galeria-04.jpg" alt="Banda Mais Amor Por Favor — momento de show 04" width="800" height="1100" loading="lazy" decoding="async"><span class="masonry-hover" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span></figure></a>
+          <a class="masonry-item revela" href="assets/images/galeria-05.jpg" style="--d:.1s"><figure><img src="assets/images/galeria-05.jpg" alt="Banda Mais Amor Por Favor — momento de show 05" width="800" height="650" loading="lazy" decoding="async"><span class="masonry-hover" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span></figure></a>
+          <a class="masonry-item revela" href="assets/images/galeria-06.jpg" style="--d:.12s"><figure><img src="assets/images/galeria-06.jpg" alt="Banda Mais Amor Por Favor — momento de show 06" width="800" height="950" loading="lazy" decoding="async"><span class="masonry-hover" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span></figure></a>
+          <a class="masonry-item revela" href="assets/images/galeria-07.jpg" style="--d:.02s"><figure><img src="assets/images/galeria-07.jpg" alt="Banda Mais Amor Por Favor — momento de show 07" width="800" height="750" loading="lazy" decoding="async"><span class="masonry-hover" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span></figure></a>
+          <a class="masonry-item revela" href="assets/images/galeria-08.jpg" style="--d:.04s"><figure><img src="assets/images/galeria-08.jpg" alt="Banda Mais Amor Por Favor — momento de show 08" width="800" height="1000" loading="lazy" decoding="async"><span class="masonry-hover" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span></figure></a>
+          <a class="masonry-item revela" href="assets/images/galeria-09.jpg" style="--d:.06s"><figure><img src="assets/images/galeria-09.jpg" alt="Banda Mais Amor Por Favor — momento de show 09" width="800" height="600" loading="lazy" decoding="async"><span class="masonry-hover" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span></figure></a>
+          <a class="masonry-item revela" href="assets/images/galeria-10.jpg" style="--d:.08s"><figure><img src="assets/images/galeria-10.jpg" alt="Banda Mais Amor Por Favor — momento de show 10" width="800" height="900" loading="lazy" decoding="async"><span class="masonry-hover" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span></figure></a>
+          <a class="masonry-item revela" href="assets/images/galeria-11.jpg" style="--d:.1s"><figure><img src="assets/images/galeria-11.jpg" alt="Banda Mais Amor Por Favor — momento de show 11" width="800" height="1150" loading="lazy" decoding="async"><span class="masonry-hover" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span></figure></a>
+          <a class="masonry-item revela" href="assets/images/galeria-12.jpg" style="--d:.12s"><figure><img src="assets/images/galeria-12.jpg" alt="Banda Mais Amor Por Favor — momento de show 12" width="800" height="700" loading="lazy" decoding="async"><span class="masonry-hover" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span></figure></a>
+          <a class="masonry-item revela" href="assets/images/galeria-13.jpg" style="--d:.02s"><figure><img src="assets/images/galeria-13.jpg" alt="Banda Mais Amor Por Favor — momento de show 13" width="800" height="850" loading="lazy" decoding="async"><span class="masonry-hover" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span></figure></a>
+          <a class="masonry-item revela" href="assets/images/galeria-14.jpg" style="--d:.04s"><figure><img src="assets/images/galeria-14.jpg" alt="Banda Mais Amor Por Favor — momento de show 14" width="800" height="1000" loading="lazy" decoding="async"><span class="masonry-hover" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span></figure></a>
+          <a class="masonry-item revela" href="assets/images/galeria-15.jpg" style="--d:.06s"><figure><img src="assets/images/galeria-15.jpg" alt="Banda Mais Amor Por Favor — momento de show 15" width="800" height="620" loading="lazy" decoding="async"><span class="masonry-hover" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span></figure></a>
+          <a class="masonry-item revela" href="assets/images/galeria-16.jpg" style="--d:.08s"><figure><img src="assets/images/galeria-16.jpg" alt="Banda Mais Amor Por Favor — momento de show 16" width="800" height="980" loading="lazy" decoding="async"><span class="masonry-hover" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span></figure></a>
+          <a class="masonry-item revela" href="assets/images/galeria-17.jpg" style="--d:.1s"><figure><img src="assets/images/galeria-17.jpg" alt="Banda Mais Amor Por Favor — momento de show 17" width="800" height="760" loading="lazy" decoding="async"><span class="masonry-hover" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span></figure></a>
+          <a class="masonry-item revela" href="assets/images/galeria-18.jpg" style="--d:.12s"><figure><img src="assets/images/galeria-18.jpg" alt="Banda Mais Amor Por Favor — momento de show 18" width="800" height="1050" loading="lazy" decoding="async"><span class="masonry-hover" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span></figure></a>
+          <a class="masonry-item revela" href="assets/images/galeria-19.jpg" style="--d:.02s"><figure><img src="assets/images/galeria-19.jpg" alt="Banda Mais Amor Por Favor — momento de show 19" width="800" height="640" loading="lazy" decoding="async"><span class="masonry-hover" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span></figure></a>
+          <a class="masonry-item revela" href="assets/images/galeria-20.jpg" style="--d:.04s"><figure><img src="assets/images/galeria-20.jpg" alt="Banda Mais Amor Por Favor — momento de show 20" width="800" height="900" loading="lazy" decoding="async"><span class="masonry-hover" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span></figure></a>
+          <a class="masonry-item revela" href="assets/images/galeria-21.jpg" style="--d:.06s"><figure><img src="assets/images/galeria-21.jpg" alt="Banda Mais Amor Por Favor — momento de show 21" width="800" height="800" loading="lazy" decoding="async"><span class="masonry-hover" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span></figure></a>
+          <a class="masonry-item revela" href="assets/images/galeria-22.jpg" style="--d:.08s"><figure><img src="assets/images/galeria-22.jpg" alt="Banda Mais Amor Por Favor — momento de show 22" width="800" height="1100" loading="lazy" decoding="async"><span class="masonry-hover" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span></figure></a>
+          <a class="masonry-item revela" href="assets/images/galeria-23.jpg" style="--d:.1s"><figure><img src="assets/images/galeria-23.jpg" alt="Banda Mais Amor Por Favor — momento de show 23" width="800" height="680" loading="lazy" decoding="async"><span class="masonry-hover" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span></figure></a>
+          <a class="masonry-item revela" href="assets/images/galeria-24.jpg" style="--d:.12s"><figure><img src="assets/images/galeria-24.jpg" alt="Banda Mais Amor Por Favor — momento de show 24" width="800" height="950" loading="lazy" decoding="async"><span class="masonry-hover" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span></figure></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VÍDEOS
+    =================================================================== -->
+    <section class="secao secao-videos" id="videos">
+      <div class="container-xl">
+        <div class="secao-cabeca centro revela">
+          <span class="cartola-script">vídeos</span>
+          <h2 class="titulo">Aperte o <span class="grifo">play.</span></h2>
+          <p class="lide">Sinta a energia da Mais Amor em cima &mdash; e fora &mdash; do palco.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <article class="card-video revela" style="--d:.05s">
+              <button type="button" class="video-thumb" data-video-id="nFEuorswiuk" aria-label="Assistir: Mais Amor ao vivo">
+                <img src="assets/images/video-thumb-01.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+                <span class="play-circulo grande" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              </button>
+              <h3>Mais Amor ao vivo</h3>
+              <p>A energia do nosso show em um só vídeo.</p>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="card-video revela" style="--d:.15s">
+              <button type="button" class="video-thumb" data-video-id="nFEuorswiuk" aria-label="Assistir: Casamentos com a Mais Amor">
+                <img src="assets/images/video-thumb-02.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+                <span class="play-circulo grande" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              </button>
+              <h3>Casamentos</h3>
+              <p>Do altar à pista: momentos que emocionam.</p>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="card-video revela" style="--d:.25s">
+              <button type="button" class="video-thumb" data-video-id="nFEuorswiuk" aria-label="Assistir: Eventos corporativos com a Mais Amor">
+                <img src="assets/images/video-thumb-03.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+                <span class="play-circulo grande" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              </button>
+              <h3>Corporativo</h3>
+              <p>Confraternizações com energia de grande show.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         CLIENTES — Carrossel infinito de logos
+    =================================================================== -->
+    <section class="secao secao-clientes" id="clientes">
+      <div class="container-xl">
+        <div class="secao-cabeca centro revela">
+          <span class="cartola-script">clientes</span>
+          <h2 class="titulo">Marcas que já receberam <span class="grifo">Mais Amor.</span></h2>
+          <p class="lide">Algumas empresas que levaram a banda para as suas confraternizações:</p>
+        </div>
+      </div>
+
+      <div class="marquee" data-direcao="esq" aria-label="Logos de empresas clientes">
+        <div class="marquee-track">
+          <span class="logo-cli"><img src="assets/images/cliente-sicredi.png" alt="Sicredi" data-label="Sicredi" data-ph="logo" width="220" height="90" loading="lazy" decoding="async"></span>
+          <span class="logo-cli"><img src="assets/images/cliente-panvel.png" alt="Panvel" data-label="Panvel" data-ph="logo" width="220" height="90" loading="lazy" decoding="async"></span>
+          <span class="logo-cli"><img src="assets/images/cliente-stihl.png" alt="STIHL" data-label="STIHL" data-ph="logo" width="220" height="90" loading="lazy" decoding="async"></span>
+          <span class="logo-cli"><img src="assets/images/cliente-barra.png" alt="BarraShoppingSul" data-label="BarraShoppingSul" data-ph="logo" width="220" height="90" loading="lazy" decoding="async"></span>
+          <span class="logo-cli"><img src="assets/images/cliente-innova.png" alt="Innova" data-label="Innova" data-ph="logo" width="220" height="90" loading="lazy" decoding="async"></span>
+          <span class="logo-cli"><img src="assets/images/cliente-imobi.png" alt="Imobi" data-label="Imobi" data-ph="logo" width="220" height="90" loading="lazy" decoding="async"></span>
+          <span class="logo-cli" aria-hidden="true"><img src="assets/images/cliente-sicredi.png" alt="" data-label="Sicredi" data-ph="logo" width="220" height="90" loading="lazy" decoding="async"></span>
+          <span class="logo-cli" aria-hidden="true"><img src="assets/images/cliente-panvel.png" alt="" data-label="Panvel" data-ph="logo" width="220" height="90" loading="lazy" decoding="async"></span>
+          <span class="logo-cli" aria-hidden="true"><img src="assets/images/cliente-stihl.png" alt="" data-label="STIHL" data-ph="logo" width="220" height="90" loading="lazy" decoding="async"></span>
+          <span class="logo-cli" aria-hidden="true"><img src="assets/images/cliente-barra.png" alt="" data-label="BarraShoppingSul" data-ph="logo" width="220" height="90" loading="lazy" decoding="async"></span>
+          <span class="logo-cli" aria-hidden="true"><img src="assets/images/cliente-innova.png" alt="" data-label="Innova" data-ph="logo" width="220" height="90" loading="lazy" decoding="async"></span>
+          <span class="logo-cli" aria-hidden="true"><img src="assets/images/cliente-imobi.png" alt="" data-label="Imobi" data-ph="logo" width="220" height="90" loading="lazy" decoding="async"></span>
+        </div>
+      </div>
+
+      <div class="marquee" data-direcao="dir" aria-label="Mais logos de empresas clientes">
+        <div class="marquee-track">
+          <span class="logo-cli"><img src="assets/images/cliente-fruki.png" alt="Fruki" data-label="Fruki" data-ph="logo" width="220" height="90" loading="lazy" decoding="async"></span>
+          <span class="logo-cli"><img src="assets/images/cliente-taxco.png" alt="Tax.co" data-label="Tax.co" data-ph="logo" width="220" height="90" loading="lazy" decoding="async"></span>
+          <span class="logo-cli"><img src="assets/images/cliente-tecnova.png" alt="Tecnova" data-label="Tecnova" data-ph="logo" width="220" height="90" loading="lazy" decoding="async"></span>
+          <span class="logo-cli"><img src="assets/images/cliente-lebes.png" alt="Lebes" data-label="Lebes" data-ph="logo" width="220" height="90" loading="lazy" decoding="async"></span>
+          <span class="logo-cli"><img src="assets/images/cliente-cyrela.png" alt="Cyrela" data-label="Cyrela" data-ph="logo" width="220" height="90" loading="lazy" decoding="async"></span>
+          <span class="logo-cli"><img src="assets/images/cliente-hoc.png" alt="HOC — House of Creativity" data-label="HOC" data-ph="logo" width="220" height="90" loading="lazy" decoding="async"></span>
+          <span class="logo-cli" aria-hidden="true"><img src="assets/images/cliente-fruki.png" alt="" data-label="Fruki" data-ph="logo" width="220" height="90" loading="lazy" decoding="async"></span>
+          <span class="logo-cli" aria-hidden="true"><img src="assets/images/cliente-taxco.png" alt="" data-label="Tax.co" data-ph="logo" width="220" height="90" loading="lazy" decoding="async"></span>
+          <span class="logo-cli" aria-hidden="true"><img src="assets/images/cliente-tecnova.png" alt="" data-label="Tecnova" data-ph="logo" width="220" height="90" loading="lazy" decoding="async"></span>
+          <span class="logo-cli" aria-hidden="true"><img src="assets/images/cliente-lebes.png" alt="" data-label="Lebes" data-ph="logo" width="220" height="90" loading="lazy" decoding="async"></span>
+          <span class="logo-cli" aria-hidden="true"><img src="assets/images/cliente-cyrela.png" alt="" data-label="Cyrela" data-ph="logo" width="220" height="90" loading="lazy" decoding="async"></span>
+          <span class="logo-cli" aria-hidden="true"><img src="assets/images/cliente-hoc.png" alt="" data-label="HOC" data-ph="logo" width="220" height="90" loading="lazy" decoding="async"></span>
+        </div>
+      </div>
+
+      <p class="clientes-mais revela">&hellip;e muitas outras marcas e famílias por todo o Brasil.</p>
+    </section>
+
+    <!-- ==================================================================
+         DEPOIMENTOS — Slider
+    =================================================================== -->
+    <section class="secao secao-depoimentos" id="depoimentos">
+      <div class="container-xl">
+        <div class="secao-cabeca centro revela">
+          <span class="cartola-script">depoimentos</span>
+          <h2 class="titulo">Quem viveu, <span class="grifo">recomenda.</span></h2>
+        </div>
+
+        <div class="slider-depo revela" id="sliderDepo">
+          <div class="depo-viewport">
+            <div class="depo-track">
+
+              <article class="depo">
+                <span class="depo-aspas" aria-hidden="true">&ldquo;</span>
+                <span class="estrelas" aria-label="5 de 5 estrelas"><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg></span>
+                <p class="depo-texto">A pista não esvaziou um segundo. A banda leu o público como poucos e transformou a nossa confraternização na melhor festa que a empresa já teve.</p>
+                <div class="depo-autor">
+                  <img src="assets/images/depoimento-01.jpg" alt="" data-ph="avatar" width="200" height="200" loading="lazy" decoding="async">
+                  <span><b>Fernanda R.</b><small>Gerente de RH &middot; evento corporativo</small></span>
+                </div>
+              </article>
+
+              <article class="depo">
+                <span class="depo-aspas" aria-hidden="true">&ldquo;</span>
+                <span class="estrelas" aria-label="5 de 5 estrelas"><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg></span>
+                <p class="depo-texto">Do jeito que sonhamos: emocionante na cerimônia e contagiante na pista. Nossos convidados falam do casamento até hoje.</p>
+                <div class="depo-autor">
+                  <img src="assets/images/depoimento-02.jpg" alt="" data-ph="avatar" width="200" height="200" loading="lazy" decoding="async">
+                  <span><b>Marina &amp; Eduardo</b><small>Noivos &middot; casamento</small></span>
+                </div>
+              </article>
+
+              <article class="depo">
+                <span class="depo-aspas" aria-hidden="true">&ldquo;</span>
+                <span class="estrelas" aria-label="5 de 5 estrelas"><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg></span>
+                <p class="depo-texto">Profissionalismo do primeiro contato ao último acorde. Repertório impecável e uma energia que contagiou todas as gerações da família.</p>
+                <div class="depo-autor">
+                  <img src="assets/images/depoimento-03.jpg" alt="" data-ph="avatar" width="200" height="200" loading="lazy" decoding="async">
+                  <span><b>Carlos M.</b><small>Anfitrião &middot; aniversário de 50 anos</small></span>
+                </div>
+              </article>
+
+              <article class="depo">
+                <span class="depo-aspas" aria-hidden="true">&ldquo;</span>
+                <span class="estrelas" aria-label="5 de 5 estrelas"><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg></span>
+                <p class="depo-texto">Contratamos para a nossa formatura e foi um espetáculo. A interação com a turma no meio da pista fez toda a diferença.</p>
+                <div class="depo-autor">
+                  <img src="assets/images/depoimento-04.jpg" alt="" data-ph="avatar" width="200" height="200" loading="lazy" decoding="async">
+                  <span><b>Júlia P.</b><small>Comissão de formatura</small></span>
+                </div>
+              </article>
+
+              <article class="depo">
+                <span class="depo-aspas" aria-hidden="true">&ldquo;</span>
+                <span class="estrelas" aria-label="5 de 5 estrelas"><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg></span>
+                <p class="depo-texto">A melhor decisão do nosso evento. Pontuais, atenciosos e com um show absurdo de bom. Recomendo de olhos fechados.</p>
+                <div class="depo-autor">
+                  <img src="assets/images/depoimento-05.jpg" alt="" data-ph="avatar" width="200" height="200" loading="lazy" decoding="async">
+                  <span><b>Ricardo T.</b><small>Produtor de eventos</small></span>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+          <div class="depo-controles">
+            <button type="button" class="depo-seta" id="depoAnterior" aria-label="Depoimento anterior"><svg aria-hidden="true"><use href="#i-chevron-esq"/></svg></button>
+            <div class="depo-dots" id="depoDots" role="tablist" aria-label="Navegar entre depoimentos"></div>
+            <button type="button" class="depo-seta" id="depoProximo" aria-label="Próximo depoimento"><svg aria-hidden="true"><use href="#i-chevron-dir"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         INSTAGRAM
+    =================================================================== -->
+    <section class="secao secao-instagram" id="instagram">
+      <div class="container-xl">
+        <div class="secao-cabeca centro revela">
+          <span class="cartola-script">siga a gente</span>
+          <h2 class="titulo">@<span class="grifo">bandamaisamor</span></h2>
+          <p class="lide">Bastidores, shows e muito amor no nosso Instagram.</p>
+        </div>
+
+        <div class="insta-grid">
+          <a class="insta-item revela" style="--d:.02s" href="https://www.instagram.com/bandamaisamor/" target="_blank" rel="noopener" aria-label="Ver post no Instagram"><img src="assets/images/instagram-01.jpg" alt="Post do Instagram da banda 01" width="600" height="600" loading="lazy" decoding="async"><span class="insta-hover" aria-hidden="true"><svg><use href="#i-coracao"/></svg></span></a>
+          <a class="insta-item revela" style="--d:.06s" href="https://www.instagram.com/bandamaisamor/" target="_blank" rel="noopener" aria-label="Ver post no Instagram"><img src="assets/images/instagram-02.jpg" alt="Post do Instagram da banda 02" width="600" height="600" loading="lazy" decoding="async"><span class="insta-hover" aria-hidden="true"><svg><use href="#i-coracao"/></svg></span></a>
+          <a class="insta-item revela" style="--d:.1s" href="https://www.instagram.com/bandamaisamor/" target="_blank" rel="noopener" aria-label="Ver post no Instagram"><img src="assets/images/instagram-03.jpg" alt="Post do Instagram da banda 03" width="600" height="600" loading="lazy" decoding="async"><span class="insta-hover" aria-hidden="true"><svg><use href="#i-coracao"/></svg></span></a>
+          <a class="insta-item revela" style="--d:.14s" href="https://www.instagram.com/bandamaisamor/" target="_blank" rel="noopener" aria-label="Ver post no Instagram"><img src="assets/images/instagram-04.jpg" alt="Post do Instagram da banda 04" width="600" height="600" loading="lazy" decoding="async"><span class="insta-hover" aria-hidden="true"><svg><use href="#i-coracao"/></svg></span></a>
+          <a class="insta-item revela" style="--d:.18s" href="https://www.instagram.com/bandamaisamor/" target="_blank" rel="noopener" aria-label="Ver post no Instagram"><img src="assets/images/instagram-05.jpg" alt="Post do Instagram da banda 05" width="600" height="600" loading="lazy" decoding="async"><span class="insta-hover" aria-hidden="true"><svg><use href="#i-coracao"/></svg></span></a>
+          <a class="insta-item revela" style="--d:.22s" href="https://www.instagram.com/bandamaisamor/" target="_blank" rel="noopener" aria-label="Ver post no Instagram"><img src="assets/images/instagram-06.jpg" alt="Post do Instagram da banda 06" width="600" height="600" loading="lazy" decoding="async"><span class="insta-hover" aria-hidden="true"><svg><use href="#i-coracao"/></svg></span></a>
+          <a class="insta-item revela" style="--d:.26s" href="https://www.instagram.com/bandamaisamor/" target="_blank" rel="noopener" aria-label="Ver post no Instagram"><img src="assets/images/instagram-07.jpg" alt="Post do Instagram da banda 07" width="600" height="600" loading="lazy" decoding="async"><span class="insta-hover" aria-hidden="true"><svg><use href="#i-coracao"/></svg></span></a>
+          <a class="insta-item revela" style="--d:.3s" href="https://www.instagram.com/bandamaisamor/" target="_blank" rel="noopener" aria-label="Ver post no Instagram"><img src="assets/images/instagram-08.jpg" alt="Post do Instagram da banda 08" width="600" height="600" loading="lazy" decoding="async"><span class="insta-hover" aria-hidden="true"><svg><use href="#i-coracao"/></svg></span></a>
+        </div>
+
+        <div class="text-center mt-5 revela">
+          <a class="btn-fantasma" href="https://www.instagram.com/bandamaisamor/" target="_blank" rel="noopener">
+            <svg class="btn-ico" aria-hidden="true"><use href="#i-instagram"/></svg>
+            Ver Instagram
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         CONTATO
+    =================================================================== -->
+    <section class="secao secao-contato" id="contato">
+      <span class="marca-dagua" aria-hidden="true">+Amor</span>
+      <div class="container-xl">
+        <div class="row g-5">
+
+          <div class="col-lg-5">
+            <div class="secao-cabeca revela">
+              <span class="cartola-script">contato</span>
+              <h2 class="titulo">Vamos colocar mais amor<br>no <span class="grifo">seu evento?</span></h2>
+              <p class="lide">Conte como será a sua celebração e receba um orçamento personalizado. Respondemos rapidinho.</p>
+            </div>
+
+            <ul class="contato-lista" role="list">
+              <li class="revela" style="--d:.1s">
+                <a href="https://wa.me/5551995131511?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20para%20o%20meu%20evento%20%F0%9F%8E%B6" target="_blank" rel="noopener">
+                  <span class="contato-icone" aria-hidden="true"><svg><use href="#i-whatsapp"/></svg></span>
+                  <span><b>WhatsApp</b><small>(51) 99513-1511</small></span>
+                </a>
+              </li>
+              <li class="revela" style="--d:.18s">
+                <a href="mailto:contato@bandamaisamor.com.br">
+                  <span class="contato-icone" aria-hidden="true"><svg><use href="#i-mail"/></svg></span>
+                  <span><b>E-mail</b><small>contato@bandamaisamor.com.br</small></span>
+                </a>
+              </li>
+              <li class="revela" style="--d:.26s">
+                <a href="https://www.instagram.com/bandamaisamor/" target="_blank" rel="noopener">
+                  <span class="contato-icone" aria-hidden="true"><svg><use href="#i-instagram"/></svg></span>
+                  <span><b>Instagram</b><small>@bandamaisamor</small></span>
+                </a>
+              </li>
+              <li class="revela" style="--d:.34s">
+                <div class="contato-static">
+                  <span class="contato-icone" aria-hidden="true"><svg><use href="#i-pin"/></svg></span>
+                  <span><b>Base</b><small>Porto Alegre &ndash; RS &middot; shows em todo o Brasil</small></span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-lg-7">
+            <form class="form-amor revela" id="formOrcamento" novalidate>
+              <div class="row g-3">
+                <div class="col-12">
+                  <div class="campo">
+                    <label for="fNome">Seu nome *</label>
+                    <input type="text" id="fNome" name="nome" required autocomplete="name" placeholder="Como podemos te chamar?">
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="campo">
+                    <label for="fWhats">WhatsApp *</label>
+                    <input type="tel" id="fWhats" name="whatsapp" required autocomplete="tel" placeholder="(51) 9 9999-9999">
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="campo">
+                    <label for="fEmail">E-mail</label>
+                    <input type="email" id="fEmail" name="email" autocomplete="email" placeholder="voce@email.com">
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="campo">
+                    <label for="fTipo">Tipo de evento *</label>
+                    <select id="fTipo" name="tipo" required>
+                      <option value="" selected disabled>Selecione&hellip;</option>
+                      <option>Casamento</option>
+                      <option>Evento corporativo</option>
+                      <option>Formatura</option>
+                      <option>Aniversário</option>
+                      <option>Recepção / Acústico</option>
+                      <option>Outro</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="campo">
+                    <label for="fData">Data prevista</label>
+                    <input type="date" id="fData" name="data">
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="campo">
+                    <label for="fCidade">Cidade do evento</label>
+                    <input type="text" id="fCidade" name="cidade" placeholder="Ex.: Porto Alegre &ndash; RS">
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="campo">
+                    <label for="fMensagem">Conte mais sobre o evento</label>
+                    <textarea id="fMensagem" name="mensagem" rows="4" placeholder="Número de convidados, local, estilo da festa, músicas especiais&hellip;"></textarea>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn-amor w-100 btn-grande">
+                    <svg class="btn-ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+                    Enviar pelo WhatsApp
+                  </button>
+                  <p class="form-nota">Ao enviar, o WhatsApp abre com a sua mensagem pronta &mdash; sem complicação.</p>
+                </div>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Mapa -->
+      <div class="container-xl">
+        <div class="mapa-wrap revela">
+          <iframe title="Mapa — Porto Alegre, base da Banda Mais Amor Por Favor" src="https://www.google.com/maps?q=Porto+Alegre,+RS&z=11&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================================================================
+       FOOTER
+  =================================================================== -->
+  <footer class="rodape">
+    <div class="container-xl">
+      <div class="row g-5">
+
+        <div class="col-lg-4">
+          <a class="marca marca-rodape" href="#inicio" aria-label="Banda Mais Amor Por Favor — voltar ao início">
+            <img class="marca-img" src="assets/images/logo-branca.png" alt="Banda Mais Amor Por Favor" width="170" height="59" loading="lazy" decoding="async" data-ph="marca">
+            <span class="marca-texto" hidden>
+              <small>Banda</small>
+              <strong>+Am<span class="coracao-o"><span class="visually-hidden">o</span><svg class="ico-coracao" aria-hidden="true"><use href="#i-coracao"/></svg></span>r</strong>
+              <em>por favor</em>
+            </span>
+          </a>
+          <p class="rodape-frase">Mais que uma banda, uma causa e um propósito. Há mais de 10 anos levando música, amor e alegria pro seu evento.</p>
+          <div class="rodape-social">
+            <a href="https://www.instagram.com/bandamaisamor/" target="_blank" rel="noopener" aria-label="Instagram da banda"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
+            <a href="https://wa.me/5551995131511" target="_blank" rel="noopener" aria-label="WhatsApp da banda"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
+            <a href="mailto:contato@bandamaisamor.com.br" aria-label="Enviar e-mail para a banda"><svg aria-hidden="true"><use href="#i-mail"/></svg></a>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-2 offset-lg-1">
+          <h4 class="rodape-titulo">Navegue</h4>
+          <ul class="rodape-menu" role="list">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#a-banda">A Banda</a></li>
+            <li><a href="#experiencia">Experiência</a></li>
+            <li><a href="#eventos">Eventos</a></li>
+            <li><a href="#repertorio">Repertório</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h4 class="rodape-titulo">Mais</h4>
+          <ul class="rodape-menu" role="list">
+            <li><a href="#formatos">Formatos</a></li>
+            <li><a href="#galeria">Galeria</a></li>
+            <li><a href="#clientes">Clientes</a></li>
+            <li><a href="#depoimentos">Depoimentos</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3">
+          <h4 class="rodape-titulo">Fale com a gente</h4>
+          <ul class="rodape-menu" role="list">
+            <li><a href="https://wa.me/5551995131511" target="_blank" rel="noopener">(51) 99513-1511</a></li>
+            <li><a href="mailto:contato@bandamaisamor.com.br">contato@bandamaisamor.com.br</a></li>
+            <li><a href="https://www.instagram.com/bandamaisamor/" target="_blank" rel="noopener">@bandamaisamor</a></li>
+            <li><span class="rodape-static">Porto Alegre &ndash; RS &middot; Brasil</span></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="rodape-baixo">
+        <p>&copy; <span id="anoAtual">2026</span> Banda Mais Amor Por Favor. Todos os direitos reservados.</p>
+        <p class="rodape-feito">feito com <svg class="mini-coracao" aria-hidden="true"><use href="#i-coracao"/></svg> e muita música</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ BOTÕES FLUTUANTES ============ -->
+  <a class="zap-flutuante" href="https://wa.me/5551995131511?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20para%20o%20meu%20evento%20%F0%9F%8E%B6" target="_blank" rel="noopener" aria-label="Falar com a banda no WhatsApp">
+    <span class="zap-pulso" aria-hidden="true"></span>
+    <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+    <span class="zap-tooltip" aria-hidden="true">Solicitar orçamento</span>
+  </a>
+
+  <button class="topo-btn" id="btnTopo" type="button" aria-label="Voltar ao topo">
+    <svg aria-hidden="true"><use href="#i-chevron-cima"/></svg>
+  </button>
+
+  <!-- ============ MODAL DE VÍDEO (YouTube sob demanda — sem iframe pesado no load) ============ -->
+  <div class="modal-video" id="modalVideo" role="dialog" aria-modal="true" aria-label="Player de vídeo" hidden>
+    <div class="modal-video-fundo" data-fechar-video aria-hidden="true"></div>
+    <div class="modal-video-caixa">
+      <button class="modal-fechar" type="button" data-fechar-video aria-label="Fechar vídeo">
+        <svg aria-hidden="true"><use href="#i-fechar"/></svg>
+      </button>
+      <div class="modal-video-ratio" id="videoMount"></div>
+    </div>
+  </div>
+
+  <script>
+/* ==========================================================================
+   BANDA MAIS AMOR POR FAVOR — script.js
+   JavaScript puro (sem frameworks e sem dependências)
+   --------------------------------------------------------------------------
+   Módulos:
+   01. Utilidades                      08. Contadores animados
+   02. Placeholders inteligentes      10. Vídeo do hero
+   03. Preloader                      11. Modal de vídeo (YouTube sob demanda)
+   04. Header + topo + parallax       12. Lightbox da galeria
+   05. Menu mobile                    13. Slider de depoimentos
+   06. Scrollspy                      14. Formulário → WhatsApp / Ano do rodapé
+   07. Reveal ao rolar
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  /* ========================================================================
+     01. UTILIDADES
+     ======================================================================== */
+  const $  = (sel, esc) => (esc || document).querySelector(sel);
+  const $$ = (sel, esc) => Array.from((esc || document).querySelectorAll(sel));
+
+  const MOVIMENTO_REDUZIDO = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const WHATSAPP_NUMERO = '5551995131511';
+
+  /* ========================================================================
+     02. PLACEHOLDERS INTELIGENTES
+     ------------------------------------------------------------------------
+     Enquanto as imagens reais não forem adicionadas em /assets, cada <img>
+     ausente é substituída por um placeholder SVG elegante que mostra o NOME
+     EXATO do arquivo esperado e suas dimensões recomendadas.
+     Modos (atributo data-ph):
+       - (padrão)  foto: gradiente escuro + coração + nome do arquivo
+       - "hero"    versão discreta para o fundo do hero
+       - "avatar"  círculo pequeno com coração (depoimentos)
+       - "logo"    vira o nome da marca em texto (carrossel de clientes)
+       - "marca"   esconde a imagem e revela o logotipo tipográfico
+     ======================================================================== */
+
+  const CORACAO_PATH = 'M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z';
+
+  function svgPlaceholder(largura, altura, nomeArquivo, modo) {
+    const w = Math.max(largura, 80);
+    const h = Math.max(altura, 80);
+    const cx = w / 2;
+    const cy = h / 2;
+    const escala = Math.min(w, h) * (modo === 'avatar' ? 0.03 : 0.012);
+    const meia = 12 * escala; // metade do coração (viewBox 24)
+    const fonte = Math.max(11, Math.min(w, h) * 0.035);
+
+    let textos = '';
+    if (modo !== 'avatar') {
+      textos =
+        '<text x="' + cx + '" y="' + (cy + meia + fonte * 2.1) + '" text-anchor="middle" ' +
+        'font-family="Arial, Helvetica, sans-serif" font-size="' + fonte + '" font-weight="600" ' +
+        'letter-spacing="2" fill="#8d8e9b">' + nomeArquivo + '</text>' +
+        '<text x="' + cx + '" y="' + (cy + meia + fonte * 3.6) + '" text-anchor="middle" ' +
+        'font-family="Arial, Helvetica, sans-serif" font-size="' + (fonte * 0.72) + '" ' +
+        'letter-spacing="3" fill="#5b5c68">' + largura + ' x ' + altura + '</text>';
+    }
+
+    const svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">' +
+      '<defs>' +
+      '<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#15151d"/><stop offset="1" stop-color="#0a0a0f"/>' +
+      '</linearGradient>' +
+      '<radialGradient id="r" cx="0.5" cy="0.42" r="0.75">' +
+      '<stop offset="0" stop-color="#d21872" stop-opacity="0.16"/>' +
+      '<stop offset="1" stop-color="#d21872" stop-opacity="0"/>' +
+      '</radialGradient>' +
+      '</defs>' +
+      '<rect width="100%" height="100%" fill="url(#g)"/>' +
+      '<rect width="100%" height="100%" fill="url(#r)"/>' +
+      '<rect x="1.5" y="1.5" width="' + (w - 3) + '" height="' + (h - 3) + '" fill="none" ' +
+      'stroke="#ffffff" stroke-opacity="0.07" stroke-width="3" stroke-dasharray="10 8"/>' +
+      '<g transform="translate(' + (cx - meia) + ',' + (cy - meia - (modo === 'avatar' ? 0 : fonte)) + ') scale(' + escala + ')">' +
+      '<path d="' + CORACAO_PATH + '" fill="none" stroke="#f2549e" stroke-width="1.6" ' +
+      'stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>' +
+      '</g>' +
+      textos +
+      '</svg>';
+
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  function aplicarPlaceholder(img) {
+    if (img.dataset.phAplicado) return;
+    img.dataset.phAplicado = '1';
+
+    const modo = img.dataset.ph || 'foto';
+    const nome = (img.getAttribute('src') || '').split('/').pop() || 'imagem.jpg';
+    const w = parseInt(img.getAttribute('width'), 10) || 800;
+    const h = parseInt(img.getAttribute('height'), 10) || 600;
+
+    // Logotipo do topo/rodapé: revela a versão tipográfica da marca
+    if (modo === 'marca') {
+      const marca = img.closest('.marca');
+      const texto = marca ? marca.querySelector('.marca-texto') : null;
+      img.hidden = true;
+      if (texto) texto.hidden = false;
+      return;
+    }
+
+    // Logos de clientes: vira o nome da empresa em texto elegante
+    if (modo === 'logo') {
+      const span = document.createElement('span');
+      span.className = 'marca-texto-logo';
+      span.textContent = img.dataset.label || nome.replace(/\.[a-z]+$/i, '');
+      img.replaceWith(span);
+      return;
+    }
+
+    img.src = svgPlaceholder(w, h, nome, modo);
+    img.removeAttribute('srcset');
+  }
+
+  function prepararImagem(img) {
+    if (img.complete && img.naturalWidth === 0) {
+      aplicarPlaceholder(img);
+    } else {
+      img.addEventListener('error', function () { aplicarPlaceholder(img); }, { once: true });
+    }
+  }
+
+  $$('img').forEach(prepararImagem);
+
+  /* ========================================================================
+     03. PRELOADER
+     ======================================================================== */
+  const preloader = $('#preloader');
+
+  function esconderPreloader() {
+    if (preloader) preloader.classList.add('is-oculto');
+  }
+  window.addEventListener('load', esconderPreloader);
+  setTimeout(esconderPreloader, 2500); // segurança: nunca prende o usuário
+
+  /* ========================================================================
+     04. HEADER (fundo ao rolar) + BOTÃO VOLTAR AO TOPO + PARALLAX
+     ======================================================================== */
+  const topo = $('#topo');
+  const btnTopo = $('#btnTopo');
+  const elementosParallax = MOVIMENTO_REDUZIDO ? [] : $$('[data-parallax]');
+  let aguardandoFrame = false;
+
+  function aoRolar() {
+    const y = window.scrollY;
+
+    if (topo) topo.classList.toggle('is-rolado', y > 40);
+    if (btnTopo) btnTopo.classList.toggle('is-visivel', y > 600);
+
+    // Parallax: desloca sutilmente pela variável CSS --par
+    if (elementosParallax.length) {
+      const vh = window.innerHeight;
+      for (const el of elementosParallax) {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -80 || r.top > vh + 80) continue;
+        const centro = r.top + r.height / 2 - vh / 2;
+        const forca = parseFloat(el.dataset.parallax) || 0.05;
+        let desloc = -centro * forca;
+        desloc = Math.max(-44, Math.min(44, desloc));
+        el.style.setProperty('--par', desloc.toFixed(1) + 'px');
+      }
+    }
+
+    aguardandoFrame = false;
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!aguardandoFrame) {
+      aguardandoFrame = true;
+      requestAnimationFrame(aoRolar);
+    }
+  }, { passive: true });
+  aoRolar();
+
+  if (btnTopo) {
+    btnTopo.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: MOVIMENTO_REDUZIDO ? 'auto' : 'smooth' });
+    });
+  }
+
+  /* ========================================================================
+     05. MENU MOBILE
+     ======================================================================== */
+  const btnMenu = $('#btnMenu');
+  const menuMobile = $('#menuMobile');
+
+  function alternarMenu(abrir) {
+    const estado = typeof abrir === 'boolean' ? abrir : !document.body.classList.contains('menu-aberto');
+    document.body.classList.toggle('menu-aberto', estado);
+    if (menuMobile) {
+      menuMobile.classList.toggle('is-aberto', estado);
+      menuMobile.setAttribute('aria-hidden', String(!estado));
+    }
+    if (btnMenu) {
+      btnMenu.setAttribute('aria-expanded', String(estado));
+      btnMenu.setAttribute('aria-label', estado ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+    }
+  }
+
+  if (btnMenu) btnMenu.addEventListener('click', function () { alternarMenu(); });
+  if (menuMobile) {
+    $$('a', menuMobile).forEach(function (a) {
+      a.addEventListener('click', function () { alternarMenu(false); });
+    });
+    $('.menu-mobile-fundo', menuMobile).addEventListener('click', function () { alternarMenu(false); });
+  }
+
+  /* ========================================================================
+     06. SCROLLSPY — destaca o item ativo do menu
+     ======================================================================== */
+  const linksMenu = $$('.menu-link');
+  const mapaLinks = {};
+  linksMenu.forEach(function (l) { mapaLinks[l.getAttribute('href')] = l; });
+
+  const secoesSpy = linksMenu
+    .map(function (l) { return $(l.getAttribute('href')); })
+    .filter(Boolean);
+
+  if ('IntersectionObserver' in window && secoesSpy.length) {
+    const spy = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        linksMenu.forEach(function (l) { l.classList.remove('is-ativo'); });
+        const link = mapaLinks['#' + e.target.id];
+        if (link) link.classList.add('is-ativo');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    secoesSpy.forEach(function (s) { spy.observe(s); });
+  }
+
+  /* ========================================================================
+     07. REVEAL AO ROLAR
+     ======================================================================== */
+  const revelaveis = $$('.revela');
+
+  if (MOVIMENTO_REDUZIDO || !('IntersectionObserver' in window)) {
+    revelaveis.forEach(function (el) { el.classList.add('is-visivel'); });
+  } else {
+    const obsRevela = new IntersectionObserver(function (entradas, obs) {
+      entradas.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        el.classList.add('is-visivel');
+        obs.unobserve(el);
+        // Após a entrada, zera o atraso para o parallax responder na hora
+        const atraso = (parseFloat(getComputedStyle(el).transitionDelay) || 0) * 1000;
+        setTimeout(function () { el.style.transitionDelay = '0s'; }, atraso + 950);
+      });
+    }, { threshold: 0.01, rootMargin: '0px 0px -8% 0px' });
+    revelaveis.forEach(function (el) { obsRevela.observe(el); });
+  }
+
+  /* ========================================================================
+     08. CONTADORES ANIMADOS
+     ======================================================================== */
+  const contadores = $$('[data-contar]');
+
+  function animarContador(el) {
+    const alvo = parseInt(el.dataset.contar, 10) || 0;
+    if (MOVIMENTO_REDUZIDO) { el.textContent = alvo; return; }
+    const duracao = 1400;
+    const inicio = performance.now();
+
+    function passo(agora) {
+      const p = Math.min((agora - inicio) / duracao, 1);
+      const suave = 1 - Math.pow(1 - p, 3); // easeOutCubic
+      el.textContent = Math.round(alvo * suave);
+      if (p < 1) requestAnimationFrame(passo);
+    }
+    requestAnimationFrame(passo);
+  }
+
+  if ('IntersectionObserver' in window && contadores.length) {
+    const obsContar = new IntersectionObserver(function (entradas, obs) {
+      entradas.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        animarContador(e.target);
+        obs.unobserve(e.target);
+      });
+    }, { threshold: 0.6 });
+    contadores.forEach(function (el) { obsContar.observe(el); });
+  } else {
+    contadores.forEach(function (el) { el.textContent = el.dataset.contar; });
+  }
+
+  /* ========================================================================
+     10. VÍDEO DO HERO
+     ------------------------------------------------------------------------
+     O vídeo local (assets/video/hero-video.mp4) entra em fade sobre o pôster
+     assim que começa a tocar. Se o arquivo não existir, o pôster permanece.
+     ======================================================================== */
+  const heroVideo = $('#heroVideo');
+
+  if (heroVideo) {
+    if (MOVIMENTO_REDUZIDO) {
+      heroVideo.remove();
+    } else {
+      heroVideo.addEventListener('playing', function () {
+        heroVideo.classList.add('is-tocando');
+      });
+      // Captura erros do <source> (arquivo ausente) e remove o vídeo
+      heroVideo.addEventListener('error', function () { heroVideo.remove(); }, true);
+      const tentativa = heroVideo.play();
+      if (tentativa && typeof tentativa.catch === 'function') tentativa.catch(function () {});
+    }
+  }
+
+  /* ========================================================================
+     11. MODAL DE VÍDEO — YouTube carregado apenas ao clicar (performance)
+     ======================================================================== */
+  const modalVideo = $('#modalVideo');
+  const videoMount = $('#videoMount');
+  let focoAnterior = null;
+
+  function abrirVideo(id, origem) {
+    if (!modalVideo || !videoMount) return;
+    focoAnterior = origem || null;
+    modalVideo.hidden = false;
+    requestAnimationFrame(function () { modalVideo.classList.add('is-aberto'); });
+
+    const iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+    iframe.title = 'Vídeo — Banda Mais Amor Por Favor';
+    iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+    iframe.setAttribute('allowfullscreen', '');
+    videoMount.innerHTML = '';
+    videoMount.appendChild(iframe);
+
+    document.body.style.overflow = 'hidden';
+    const fechar = $('.modal-fechar', modalVideo);
+    if (fechar) fechar.focus();
+  }
+
+  function fecharVideo() {
+    if (!modalVideo || modalVideo.hidden) return;
+    modalVideo.classList.remove('is-aberto');
+    setTimeout(function () {
+      modalVideo.hidden = true;
+      if (videoMount) videoMount.innerHTML = '';
+    }, 320);
+    document.body.style.overflow = '';
+    if (focoAnterior) focoAnterior.focus();
+  }
+
+  $$('[data-video-id]').forEach(function (botao) {
+    botao.addEventListener('click', function () {
+      abrirVideo(botao.dataset.videoId, botao);
+    });
+  });
+  $$('[data-fechar-video]').forEach(function (el) {
+    el.addEventListener('click', fecharVideo);
+  });
+
+  /* ========================================================================
+     12. LIGHTBOX DA GALERIA
+     ======================================================================== */
+  const itensGaleria = $$('#galeriaGrid .masonry-item');
+  let lb = null, lbImg = null, lbLegenda = null, indiceLb = 0, focoGaleria = null;
+
+  function construirLightbox() {
+    lb = document.createElement('div');
+    lb.className = 'lightbox';
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-label', 'Galeria de fotos ampliada');
+
+    lbImg = document.createElement('img');
+    lbImg.className = 'lightbox-img';
+    lbImg.alt = '';
+
+    lbLegenda = document.createElement('p');
+    lbLegenda.className = 'lightbox-legenda';
+
+    const btnFechar = criarBotaoLb('lightbox-fechar', 'Fechar galeria', '#i-fechar', fecharLightbox);
+    const btnAnt = criarBotaoLb('lightbox-ant', 'Foto anterior', '#i-chevron-esq', function () { moverLightbox(-1); });
+    const btnProx = criarBotaoLb('lightbox-prox', 'Próxima foto', '#i-chevron-dir', function () { moverLightbox(1); });
+
+    lb.appendChild(lbImg);
+    lb.appendChild(lbLegenda);
+    lb.appendChild(btnFechar);
+    lb.appendChild(btnAnt);
+    lb.appendChild(btnProx);
+    lb.addEventListener('click', function (e) { if (e.target === lb) fecharLightbox(); });
+    document.body.appendChild(lb);
+  }
+
+  function criarBotaoLb(classe, rotulo, icone, acao) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'lightbox-btn ' + classe;
+    b.setAttribute('aria-label', rotulo);
+    b.innerHTML = '<svg aria-hidden="true"><use href="' + icone + '"/></svg>';
+    b.addEventListener('click', acao);
+    return b;
+  }
+
+  function atualizarLightbox() {
+    const item = itensGaleria[indiceLb];
+    const img = $('img', item);
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt || '';
+    const nome = (item.getAttribute('href') || '').split('/').pop();
+    lbLegenda.textContent = nome + '  \u2022  ' + (indiceLb + 1) + ' / ' + itensGaleria.length;
+  }
+
+  function abrirLightbox(i, origem) {
+    if (!lb) construirLightbox();
+    indiceLb = i;
+    focoGaleria = origem || null;
+    atualizarLightbox();
+    lb.classList.add('is-aberto');
+    document.body.style.overflow = 'hidden';
+    $('.lightbox-fechar', lb).focus();
+  }
+
+  function fecharLightbox() {
+    if (!lb) return;
+    lb.classList.remove('is-aberto');
+    document.body.style.overflow = '';
+    if (focoGaleria) focoGaleria.focus();
+  }
+
+  function moverLightbox(passo) {
+    indiceLb = (indiceLb + passo + itensGaleria.length) % itensGaleria.length;
+    atualizarLightbox();
+  }
+
+  itensGaleria.forEach(function (item, i) {
+    item.addEventListener('click', function (e) {
+      e.preventDefault();
+      abrirLightbox(i, item);
+    });
+  });
+
+  /* Teclado global: fecha modais / navega no lightbox */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      fecharVideo();
+      fecharLightbox();
+      alternarMenu(false);
+    }
+    if (lb && lb.classList.contains('is-aberto')) {
+      if (e.key === 'ArrowRight') moverLightbox(1);
+      if (e.key === 'ArrowLeft') moverLightbox(-1);
+    }
+  });
+
+  /* ========================================================================
+     13. SLIDER DE DEPOIMENTOS
+     ======================================================================== */
+  const slider = $('#sliderDepo');
+
+  if (slider) {
+    const trilha = $('.depo-track', slider);
+    const slides = $$('.depo', slider);
+    const dotsWrap = $('#depoDots');
+    const btnAnt = $('#depoAnterior');
+    const btnProx = $('#depoProximo');
+    let indice = 0;
+    let autoplay = null;
+
+    slides.forEach(function (_, i) {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'depo-dot' + (i === 0 ? ' is-ativo' : '');
+      dot.setAttribute('role', 'tab');
+      dot.setAttribute('aria-label', 'Ver depoimento ' + (i + 1));
+      dot.addEventListener('click', function () { irPara(i, true); });
+      dotsWrap.appendChild(dot);
+    });
+    const dots = $$('.depo-dot', dotsWrap);
+
+    function irPara(i, interacao) {
+      indice = (i + slides.length) % slides.length;
+      trilha.style.transform = 'translateX(-' + indice * 100 + '%)';
+      dots.forEach(function (d, j) {
+        d.classList.toggle('is-ativo', j === indice);
+        d.setAttribute('aria-selected', String(j === indice));
+      });
+      if (interacao) reiniciarAutoplay();
+    }
+
+    function reiniciarAutoplay() {
+      if (MOVIMENTO_REDUZIDO) return;
+      clearInterval(autoplay);
+      autoplay = setInterval(function () { irPara(indice + 1); }, 6000);
+    }
+
+    btnAnt.addEventListener('click', function () { irPara(indice - 1, true); });
+    btnProx.addEventListener('click', function () { irPara(indice + 1, true); });
+    slider.addEventListener('mouseenter', function () { clearInterval(autoplay); });
+    slider.addEventListener('mouseleave', reiniciarAutoplay);
+    slider.addEventListener('focusin', function () { clearInterval(autoplay); });
+    slider.addEventListener('focusout', reiniciarAutoplay);
+
+    // Swipe no celular
+    let inicioX = null;
+    slider.addEventListener('pointerdown', function (e) { inicioX = e.clientX; }, { passive: true });
+    slider.addEventListener('pointerup', function (e) {
+      if (inicioX === null) return;
+      const delta = e.clientX - inicioX;
+      if (Math.abs(delta) > 45) irPara(indice + (delta < 0 ? 1 : -1), true);
+      inicioX = null;
+    }, { passive: true });
+
+    reiniciarAutoplay();
+  }
+
+  /* ========================================================================
+     14. FORMULÁRIO → WHATSAPP + ANO DO RODAPÉ
+     ======================================================================== */
+  const form = $('#formOrcamento');
+
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const v = function (id) { return ($(id) && $(id).value.trim()) || ''; };
+      const linhas = [
+        'Ol\u00e1! Quero um or\u00e7amento com a Banda Mais Amor Por Favor \uD83C\uDFB6',
+        '',
+        '*Nome:* ' + v('#fNome'),
+        '*WhatsApp:* ' + v('#fWhats'),
+        v('#fEmail') ? '*E-mail:* ' + v('#fEmail') : '',
+        '*Tipo de evento:* ' + v('#fTipo'),
+        v('#fData') ? '*Data prevista:* ' + v('#fData') : '',
+        v('#fCidade') ? '*Cidade:* ' + v('#fCidade') : '',
+        v('#fMensagem') ? '' : '',
+        v('#fMensagem') ? '*Detalhes:* ' + v('#fMensagem') : ''
+      ].filter(function (l, i) { return l !== '' || i === 1; });
+
+      const url = 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(linhas.join('\n'));
+      window.open(url, '_blank', 'noopener');
+    });
+  }
+
+  const anoAtual = $('#anoAtual');
+  if (anoAtual) anoAtual.textContent = new Date().getFullYear();
+
+})();
+
+  </script>
+</body>
+</html>
